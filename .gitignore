@@ -1,0 +1,22 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Project-generated outputs
+saved_models/
+
+
+# IDE/editor files
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,387 @@
+2026-07-13 20:54:12 | INFO     | disease_ai | ======================================================================
+2026-07-13 20:54:12 | INFO     | disease_ai |   DISEASE PREDICTION & INTELLIGENT SYMPTOM CHECKER
+2026-07-13 20:54:12 | INFO     | disease_ai |   Master Training Pipeline
+2026-07-13 20:54:12 | INFO     | disease_ai | ======================================================================
+2026-07-13 20:54:12 | INFO     | disease_ai |   Mode       : FAST (no tuning)
+2026-07-13 20:54:12 | INFO     | disease_ai |   RF Grid    : NO
+2026-07-13 20:54:12 | INFO     | disease_ai |   RF Random  : YES
+2026-07-13 20:54:12 | INFO     | disease_ai |   MLP Tuning : NO
+2026-07-13 20:54:12 | INFO     | disease_ai | ======================================================================
+2026-07-13 20:54:12 | INFO     | disease_ai | 
+[STEP 1/4] PREPROCESSING
+2026-07-13 20:54:12 | INFO     | disease_ai | ============================================================
+2026-07-13 20:54:12 | INFO     | disease_ai | PREPROCESSING PIPELINE STARTED
+2026-07-13 20:54:12 | INFO     | disease_ai | ============================================================
+2026-07-13 20:54:12 | INFO     | disease_ai | Loading dataset from: D:\1Engineering\6th sem\ML\Case_Study\dataset\Diseases_and_Symptoms_dataset.csv
+2026-07-13 20:54:12 | INFO     | disease_ai | Raw shape: (96088, 231)
+2026-07-13 20:54:13 | INFO     | disease_ai | Validation — rows: 96088, cols: 231, classes: 100, missing: 0, duplicates: 0
+2026-07-13 20:54:14 | INFO     | disease_ai | Cleaned shape: (96088, 231)
+2026-07-13 20:54:14 | INFO     | disease_ai | Feature engineering done → shape: (96088, 233)
+2026-07-13 20:54:14 | INFO     | disease_ai | Feature matrix shape: (96088, 232)
+2026-07-13 20:54:14 | INFO     | disease_ai | LabelEncoder fitted on 100 classes
+2026-07-13 20:54:14 | INFO     | disease_ai | Split → train: 76,870 | test: 19,218
+2026-07-13 20:54:14 | INFO     | disease_ai | StandardScaler fitted on training data
+2026-07-13 20:54:14 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\label_encoder.joblib
+2026-07-13 20:54:14 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\scaler.joblib
+2026-07-13 20:54:14 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\feature_names.joblib
+2026-07-13 20:54:14 | INFO     | disease_ai | Preprocessing artifacts saved.
+2026-07-13 20:54:14 | INFO     | disease_ai | Preprocessing complete in 2.74s
+2026-07-13 20:54:14 | INFO     | disease_ai |   Train samples : 76,870
+2026-07-13 20:54:14 | INFO     | disease_ai |   Test  samples : 19,218
+2026-07-13 20:54:14 | INFO     | disease_ai |   Features      : 232
+2026-07-13 20:54:14 | INFO     | disease_ai |   Classes       : 100
+2026-07-13 20:54:14 | INFO     | disease_ai | 
+[STEP 2/4] RANDOM FOREST TRAINING
+2026-07-13 20:54:14 | INFO     | disease_ai | ============================================================
+2026-07-13 20:54:14 | INFO     | disease_ai | RANDOM FOREST TRAINING PIPELINE
+2026-07-13 20:54:14 | INFO     | disease_ai | ============================================================
+2026-07-13 20:54:14 | INFO     | disease_ai | Training baseline Random Forest …
+2026-07-13 20:54:27 | INFO     | disease_ai | Baseline RF trained in 12.40s
+2026-07-13 20:54:30 | INFO     | disease_ai | Baseline → train acc: 0.9562 | test acc: 0.8703
+2026-07-13 20:54:30 | INFO     | disease_ai | RandomizedSearchCV — n_iter=30, cv=5
+2026-07-13 23:09:08 | INFO     | disease_ai | ======================================================================
+2026-07-13 23:09:08 | INFO     | disease_ai |   DISEASE PREDICTION & INTELLIGENT SYMPTOM CHECKER
+2026-07-13 23:09:08 | INFO     | disease_ai |   Master Training Pipeline
+2026-07-13 23:09:08 | INFO     | disease_ai | ======================================================================
+2026-07-13 23:09:08 | INFO     | disease_ai |   Mode       : FAST (no tuning)
+2026-07-13 23:09:08 | INFO     | disease_ai |   RF Grid    : NO
+2026-07-13 23:09:08 | INFO     | disease_ai |   RF Random  : YES
+2026-07-13 23:09:08 | INFO     | disease_ai |   MLP Tuning : NO
+2026-07-13 23:09:08 | INFO     | disease_ai | ======================================================================
+2026-07-13 23:09:08 | INFO     | disease_ai | 
+[STEP 1/4] PREPROCESSING
+2026-07-13 23:09:08 | INFO     | disease_ai | ============================================================
+2026-07-13 23:09:08 | INFO     | disease_ai | PREPROCESSING PIPELINE STARTED
+2026-07-13 23:09:08 | INFO     | disease_ai | ============================================================
+2026-07-13 23:09:08 | INFO     | disease_ai | Loading dataset from: D:\1Engineering\6th sem\ML\Case_Study\dataset\Diseases_and_Symptoms_dataset.csv
+2026-07-13 23:09:08 | INFO     | disease_ai | Raw shape: (96088, 231)
+2026-07-13 23:09:10 | INFO     | disease_ai | Validation — rows: 96088, cols: 231, classes: 100, missing: 0, duplicates: 0
+2026-07-13 23:09:10 | INFO     | disease_ai | Cleaned shape: (96088, 231)
+2026-07-13 23:09:10 | INFO     | disease_ai | Feature engineering done → shape: (96088, 233)
+2026-07-13 23:09:10 | INFO     | disease_ai | Feature matrix shape: (96088, 232)
+2026-07-13 23:09:10 | INFO     | disease_ai | LabelEncoder fitted on 100 classes
+2026-07-13 23:09:10 | INFO     | disease_ai | Split → train: 76,870 | test: 19,218
+2026-07-13 23:09:10 | INFO     | disease_ai | StandardScaler fitted on training data
+2026-07-13 23:09:10 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\label_encoder.joblib
+2026-07-13 23:09:10 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\scaler.joblib
+2026-07-13 23:09:10 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\feature_names.joblib
+2026-07-13 23:09:10 | INFO     | disease_ai | Preprocessing artifacts saved.
+2026-07-13 23:09:10 | INFO     | disease_ai | Preprocessing complete in 2.67s
+2026-07-13 23:09:11 | INFO     | disease_ai |   Train samples : 76,870
+2026-07-13 23:09:11 | INFO     | disease_ai |   Test  samples : 19,218
+2026-07-13 23:09:11 | INFO     | disease_ai |   Features      : 232
+2026-07-13 23:09:11 | INFO     | disease_ai |   Classes       : 100
+2026-07-13 23:09:11 | INFO     | disease_ai | 
+[STEP 2/4] RANDOM FOREST TRAINING
+2026-07-13 23:09:11 | INFO     | disease_ai | ============================================================
+2026-07-13 23:09:11 | INFO     | disease_ai | RANDOM FOREST TRAINING PIPELINE
+2026-07-13 23:09:11 | INFO     | disease_ai | ============================================================
+2026-07-13 23:09:11 | INFO     | disease_ai | Training baseline Random Forest …
+2026-07-13 23:09:22 | INFO     | disease_ai | Baseline RF trained in 11.94s
+2026-07-13 23:09:25 | INFO     | disease_ai | Baseline → train acc: 0.9562 | test acc: 0.8703
+2026-07-13 23:09:25 | INFO     | disease_ai | RandomizedSearchCV — n_iter=30, cv=5
+2026-07-13 23:48:44 | INFO     | disease_ai | ======================================================================
+2026-07-13 23:48:44 | INFO     | disease_ai |   DISEASE PREDICTION & INTELLIGENT SYMPTOM CHECKER
+2026-07-13 23:48:44 | INFO     | disease_ai |   Master Training Pipeline
+2026-07-13 23:48:44 | INFO     | disease_ai | ======================================================================
+2026-07-13 23:48:44 | INFO     | disease_ai |   Mode       : FAST (no tuning)
+2026-07-13 23:48:44 | INFO     | disease_ai |   RF Grid    : NO
+2026-07-13 23:48:44 | INFO     | disease_ai |   RF Random  : YES
+2026-07-13 23:48:44 | INFO     | disease_ai |   MLP Tuning : NO
+2026-07-13 23:48:44 | INFO     | disease_ai | ======================================================================
+2026-07-13 23:48:44 | INFO     | disease_ai | 
+[STEP 1/4] PREPROCESSING
+2026-07-13 23:48:44 | INFO     | disease_ai | ============================================================
+2026-07-13 23:48:44 | INFO     | disease_ai | PREPROCESSING PIPELINE STARTED
+2026-07-13 23:48:44 | INFO     | disease_ai | ============================================================
+2026-07-13 23:48:44 | INFO     | disease_ai | Loading dataset from: D:\1Engineering\6th sem\ML\Case_Study\dataset\Diseases_and_Symptoms_dataset.csv
+2026-07-13 23:48:45 | INFO     | disease_ai | Raw shape: (96088, 231)
+2026-07-13 23:48:46 | INFO     | disease_ai | Validation — rows: 96088, cols: 231, classes: 100, missing: 0, duplicates: 0
+2026-07-13 23:48:46 | INFO     | disease_ai | Cleaned shape: (96088, 231)
+2026-07-13 23:48:46 | INFO     | disease_ai | Feature engineering done → shape: (96088, 233)
+2026-07-13 23:48:46 | INFO     | disease_ai | Feature matrix shape: (96088, 232)
+2026-07-13 23:48:46 | INFO     | disease_ai | LabelEncoder fitted on 100 classes
+2026-07-13 23:48:47 | INFO     | disease_ai | Split → train: 76,870 | test: 19,218
+2026-07-13 23:48:47 | INFO     | disease_ai | StandardScaler fitted on training data
+2026-07-13 23:48:47 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\label_encoder.joblib
+2026-07-13 23:48:47 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\scaler.joblib
+2026-07-13 23:48:47 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\feature_names.joblib
+2026-07-13 23:48:47 | INFO     | disease_ai | Preprocessing artifacts saved.
+2026-07-13 23:48:47 | INFO     | disease_ai | Preprocessing complete in 2.61s
+2026-07-13 23:48:47 | INFO     | disease_ai |   Train samples : 76,870
+2026-07-13 23:48:47 | INFO     | disease_ai |   Test  samples : 19,218
+2026-07-13 23:48:47 | INFO     | disease_ai |   Features      : 232
+2026-07-13 23:48:47 | INFO     | disease_ai |   Classes       : 100
+2026-07-13 23:48:47 | INFO     | disease_ai | 
+[STEP 2/4] RANDOM FOREST TRAINING
+2026-07-13 23:48:47 | INFO     | disease_ai | ============================================================
+2026-07-13 23:48:47 | INFO     | disease_ai | RANDOM FOREST TRAINING PIPELINE
+2026-07-13 23:48:47 | INFO     | disease_ai | ============================================================
+2026-07-13 23:48:47 | INFO     | disease_ai | Training baseline Random Forest …
+2026-07-13 23:48:58 | INFO     | disease_ai | Baseline RF trained in 11.28s
+2026-07-13 23:49:01 | INFO     | disease_ai | Baseline → train acc: 0.9562 | test acc: 0.8703
+2026-07-13 23:49:01 | INFO     | disease_ai | RandomizedSearchCV — n_iter=30, cv=5
+2026-07-14 00:11:05 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:11:05 | INFO     | disease_ai |   DISEASE PREDICTION & INTELLIGENT SYMPTOM CHECKER
+2026-07-14 00:11:05 | INFO     | disease_ai |   Master Training Pipeline
+2026-07-14 00:11:05 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:11:05 | INFO     | disease_ai |   Mode       : FAST (no tuning)
+2026-07-14 00:11:05 | INFO     | disease_ai |   RF Grid    : NO
+2026-07-14 00:11:05 | INFO     | disease_ai |   RF Random  : YES
+2026-07-14 00:11:05 | INFO     | disease_ai |   MLP Tuning : NO
+2026-07-14 00:11:05 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:11:05 | INFO     | disease_ai | 
+[STEP 1/4] PREPROCESSING
+2026-07-14 00:11:05 | INFO     | disease_ai | ============================================================
+2026-07-14 00:11:05 | INFO     | disease_ai | PREPROCESSING PIPELINE STARTED
+2026-07-14 00:11:05 | INFO     | disease_ai | ============================================================
+2026-07-14 00:11:05 | INFO     | disease_ai | Loading dataset from: D:\1Engineering\6th sem\ML\Case_Study\dataset\Diseases_and_Symptoms_dataset.csv
+2026-07-14 00:11:06 | INFO     | disease_ai | Raw shape: (96088, 231)
+2026-07-14 00:11:07 | INFO     | disease_ai | Validation — rows: 96088, cols: 231, classes: 100, missing: 0, duplicates: 0
+2026-07-14 00:11:07 | INFO     | disease_ai | Cleaned shape: (96088, 231)
+2026-07-14 00:11:07 | INFO     | disease_ai | Feature engineering done → shape: (96088, 233)
+2026-07-14 00:11:07 | INFO     | disease_ai | Feature matrix shape: (96088, 232)
+2026-07-14 00:11:07 | INFO     | disease_ai | LabelEncoder fitted on 100 classes
+2026-07-14 00:11:07 | INFO     | disease_ai | Split → train: 76,870 | test: 19,218
+2026-07-14 00:11:08 | INFO     | disease_ai | StandardScaler fitted on training data
+2026-07-14 00:11:08 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\label_encoder.joblib
+2026-07-14 00:11:08 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\scaler.joblib
+2026-07-14 00:11:08 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\feature_names.joblib
+2026-07-14 00:11:08 | INFO     | disease_ai | Preprocessing artifacts saved.
+2026-07-14 00:11:08 | INFO     | disease_ai | Preprocessing complete in 2.57s
+2026-07-14 00:11:08 | INFO     | disease_ai |   Train samples : 76,870
+2026-07-14 00:11:08 | INFO     | disease_ai |   Test  samples : 19,218
+2026-07-14 00:11:08 | INFO     | disease_ai |   Features      : 232
+2026-07-14 00:11:08 | INFO     | disease_ai |   Classes       : 100
+2026-07-14 00:11:08 | INFO     | disease_ai | 
+[STEP 2/4] RANDOM FOREST TRAINING
+2026-07-14 00:11:08 | INFO     | disease_ai | ============================================================
+2026-07-14 00:11:08 | INFO     | disease_ai | RANDOM FOREST TRAINING PIPELINE
+2026-07-14 00:11:08 | INFO     | disease_ai | ============================================================
+2026-07-14 00:11:08 | INFO     | disease_ai | Training baseline Random Forest …
+2026-07-14 00:11:21 | INFO     | disease_ai | Baseline RF trained in 13.16s
+2026-07-14 00:11:23 | INFO     | disease_ai | Baseline → train acc: 0.9562 | test acc: 0.8703
+2026-07-14 00:11:23 | INFO     | disease_ai | Running 3-fold cross-validation …
+2026-07-14 00:11:54 | INFO     | disease_ai | CV accuracy: 0.8692 ± 0.0007
+2026-07-14 00:11:57 | INFO     | disease_ai | Best RF test accuracy: 0.8703
+2026-07-14 00:12:24 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\random_forest_model.joblib
+2026-07-14 00:12:24 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\rf_results.joblib
+2026-07-14 00:12:24 | INFO     | disease_ai | RF model and results saved.
+2026-07-14 00:12:24 | INFO     | disease_ai |   Baseline RF test acc : 0.8703
+2026-07-14 00:12:24 | INFO     | disease_ai |   Best RF test acc     : 0.8703
+2026-07-14 00:12:24 | INFO     | disease_ai | 
+[STEP 3/4] MLP TRAINING
+2026-07-14 00:12:24 | INFO     | disease_ai | ============================================================
+2026-07-14 00:12:24 | INFO     | disease_ai | MLP TRAINING PIPELINE
+2026-07-14 00:12:24 | INFO     | disease_ai | ============================================================
+2026-07-14 00:12:25 | INFO     | disease_ai | Training baseline MLP …
+2026-07-14 00:13:23 | INFO     | disease_ai | Baseline MLP trained in 44.14s
+2026-07-14 00:13:23 | INFO     | disease_ai | Baseline MLP test acc: 0.8968
+2026-07-14 00:13:26 | INFO     | disease_ai | Best MLP → train: 0.8997 | test: 0.8968
+2026-07-14 00:13:26 | INFO     | disease_ai | MLP model saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\mlp_model.keras
+2026-07-14 00:13:26 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\mlp_history.joblib
+2026-07-14 00:13:26 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\mlp_results.joblib
+2026-07-14 00:13:26 | INFO     | disease_ai |   Baseline MLP test acc : 0.8968
+2026-07-14 00:13:26 | INFO     | disease_ai |   Best MLP test acc     : 0.8968
+2026-07-14 00:13:26 | INFO     | disease_ai | 
+[STEP 4/4] EVALUATION & COMPARISON
+2026-07-14 00:13:26 | INFO     | disease_ai | ============================================================
+2026-07-14 00:13:26 | INFO     | disease_ai | MODEL EVALUATION
+2026-07-14 00:13:26 | INFO     | disease_ai | ============================================================
+2026-07-14 00:13:29 | INFO     | disease_ai | RF (Before Tuning) → acc: 0.8703 | f1_macro: 0.8687 | kappa: 0.8690
+2026-07-14 00:13:32 | INFO     | disease_ai | RF (Before Tuning) [train] → acc: 0.9562 | f1_macro: 0.9555 | kappa: 0.9558
+2026-07-14 00:13:35 | INFO     | disease_ai | RF (After Tuning) → acc: 0.8703 | f1_macro: 0.8687 | kappa: 0.8690
+2026-07-14 00:13:38 | INFO     | disease_ai | RF (After Tuning) [train] → acc: 0.9562 | f1_macro: 0.9555 | kappa: 0.9558
+2026-07-14 00:13:42 | INFO     | disease_ai | MLP (Before Tuning) → acc: 0.8968 | f1_macro: 0.8961 | kappa: 0.8957
+2026-07-14 00:13:43 | INFO     | disease_ai | MLP (Before Tuning) [train] → acc: 0.8997 | f1_macro: 0.8988 | kappa: 0.8987
+2026-07-14 00:13:47 | INFO     | disease_ai | MLP (After Tuning) → acc: 0.8968 | f1_macro: 0.8961 | kappa: 0.8957
+2026-07-14 00:13:48 | INFO     | disease_ai | MLP (After Tuning) [train] → acc: 0.8997 | f1_macro: 0.8988 | kappa: 0.8987
+2026-07-14 00:13:48 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\comparison_results.joblib
+2026-07-14 00:13:48 | INFO     | disease_ai | Evaluation results saved.
+2026-07-14 00:13:48 | INFO     | disease_ai | 
+COMPARISON TABLE:
+2026-07-14 00:13:48 | INFO     | disease_ai |              Metric  RF Before Tuning  RF After Tuning  MLP Before Tuning  MLP After Tuning
+           Accuracy            0.8703           0.8703             0.8968            0.8968
+  Precision (Macro)            0.8692           0.8692             0.9006            0.9006
+     Recall (Macro)            0.8691           0.8691             0.8988            0.8988
+   F1 Score (Macro)            0.8687           0.8687             0.8961            0.8961
+F1 Score (Weighted)            0.8702           0.8702             0.8969            0.8969
+            ROC AUC            0.9969           0.9969             0.9996            0.9996
+           Log Loss            0.5029           0.5029             0.2058            0.2058
+        Cohen Kappa            0.8690           0.8690             0.8957            0.8957
+                MCC            0.8690           0.8690             0.8958            0.8958
+  Training Time (s)           13.1556          13.1556            44.1412           44.1412
+Prediction Time (s)            0.4836           0.4767             0.5895            0.5611
+2026-07-14 00:13:48 | INFO     | disease_ai | 
+======================================================================
+2026-07-14 00:13:48 | INFO     | disease_ai |   FINAL COMPARISON SUMMARY
+2026-07-14 00:13:48 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:13:48 | INFO     | disease_ai |              Metric  RF Before Tuning  RF After Tuning  MLP Before Tuning  MLP After Tuning
+           Accuracy            0.8703           0.8703             0.8968            0.8968
+  Precision (Macro)            0.8692           0.8692             0.9006            0.9006
+     Recall (Macro)            0.8691           0.8691             0.8988            0.8988
+   F1 Score (Macro)            0.8687           0.8687             0.8961            0.8961
+F1 Score (Weighted)            0.8702           0.8702             0.8969            0.8969
+            ROC AUC            0.9969           0.9969             0.9996            0.9996
+           Log Loss            0.5029           0.5029             0.2058            0.2058
+        Cohen Kappa            0.8690           0.8690             0.8957            0.8957
+                MCC            0.8690           0.8690             0.8958            0.8958
+  Training Time (s)           13.1556          13.1556            44.1412           44.1412
+Prediction Time (s)            0.4836           0.4767             0.5895            0.5611
+2026-07-14 00:13:48 | INFO     | disease_ai | 
+  Total pipeline time: 163.4s (2.7 min)
+2026-07-14 00:13:48 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:13:48 | INFO     | disease_ai | 
+✅ Training complete! Launch the app with:
+2026-07-14 00:13:48 | INFO     | disease_ai |    streamlit run app.py
+2026-07-14 00:13:48 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:16:48 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:16:48 | INFO     | disease_ai |   DISEASE PREDICTION & INTELLIGENT SYMPTOM CHECKER
+2026-07-14 00:16:48 | INFO     | disease_ai |   Master Training Pipeline
+2026-07-14 00:16:48 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:16:48 | INFO     | disease_ai |   Mode       : FAST (no tuning)
+2026-07-14 00:16:48 | INFO     | disease_ai |   RF Grid    : NO
+2026-07-14 00:16:48 | INFO     | disease_ai |   RF Random  : YES
+2026-07-14 00:16:48 | INFO     | disease_ai |   MLP Tuning : NO
+2026-07-14 00:16:48 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:16:48 | INFO     | disease_ai | 
+[STEP 1/4] PREPROCESSING
+2026-07-14 00:16:48 | INFO     | disease_ai | ============================================================
+2026-07-14 00:16:48 | INFO     | disease_ai | PREPROCESSING PIPELINE STARTED
+2026-07-14 00:16:48 | INFO     | disease_ai | ============================================================
+2026-07-14 00:16:48 | INFO     | disease_ai | Loading dataset from: D:\1Engineering\6th sem\ML\Case_Study\dataset\Diseases_and_Symptoms_dataset.csv
+2026-07-14 00:16:49 | INFO     | disease_ai | Raw shape: (96088, 231)
+2026-07-14 00:16:50 | INFO     | disease_ai | Validation — rows: 96088, cols: 231, classes: 100, missing: 0, duplicates: 0
+2026-07-14 00:16:50 | INFO     | disease_ai | Cleaned shape: (96088, 231)
+2026-07-14 00:16:50 | INFO     | disease_ai | Feature engineering done → shape: (96088, 233)
+2026-07-14 00:16:50 | INFO     | disease_ai | Feature matrix shape: (96088, 232)
+2026-07-14 00:16:50 | INFO     | disease_ai | LabelEncoder fitted on 100 classes
+2026-07-14 00:16:51 | INFO     | disease_ai | Split → train: 76,870 | test: 19,218
+2026-07-14 00:16:51 | INFO     | disease_ai | StandardScaler fitted on training data
+2026-07-14 00:16:51 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\label_encoder.joblib
+2026-07-14 00:16:51 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\scaler.joblib
+2026-07-14 00:16:51 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\feature_names.joblib
+2026-07-14 00:16:51 | INFO     | disease_ai | Preprocessing artifacts saved.
+2026-07-14 00:16:51 | INFO     | disease_ai | Preprocessing complete in 2.71s
+2026-07-14 00:16:51 | INFO     | disease_ai |   Train samples : 76,870
+2026-07-14 00:16:51 | INFO     | disease_ai |   Test  samples : 19,218
+2026-07-14 00:16:51 | INFO     | disease_ai |   Features      : 232
+2026-07-14 00:16:51 | INFO     | disease_ai |   Classes       : 100
+2026-07-14 00:16:51 | INFO     | disease_ai | 
+[STEP 2/4] RANDOM FOREST TRAINING
+2026-07-14 00:16:51 | INFO     | disease_ai | ============================================================
+2026-07-14 00:16:51 | INFO     | disease_ai | RANDOM FOREST TRAINING PIPELINE
+2026-07-14 00:16:51 | INFO     | disease_ai | ============================================================
+2026-07-14 00:16:51 | INFO     | disease_ai | Training baseline Random Forest …
+2026-07-14 00:17:03 | INFO     | disease_ai | Baseline RF trained in 11.91s
+2026-07-14 00:17:06 | INFO     | disease_ai | Baseline → train acc: 0.9562 | test acc: 0.8703
+2026-07-14 00:17:06 | INFO     | disease_ai | Running 3-fold cross-validation …
+2026-07-14 00:17:33 | INFO     | disease_ai | CV accuracy: 0.8692 ± 0.0007
+2026-07-14 00:17:36 | INFO     | disease_ai | Best RF test accuracy: 0.8703
+2026-07-14 00:17:40 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\random_forest_model.joblib
+2026-07-14 00:17:40 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\rf_results.joblib
+2026-07-14 00:17:40 | INFO     | disease_ai | RF model and results saved.
+2026-07-14 00:17:40 | INFO     | disease_ai |   Baseline RF test acc : 0.8703
+2026-07-14 00:17:40 | INFO     | disease_ai |   Best RF test acc     : 0.8703
+2026-07-14 00:17:40 | INFO     | disease_ai | 
+[STEP 3/4] MLP TRAINING
+2026-07-14 00:17:40 | INFO     | disease_ai | ============================================================
+2026-07-14 00:17:40 | INFO     | disease_ai | MLP TRAINING PIPELINE
+2026-07-14 00:17:40 | INFO     | disease_ai | ============================================================
+2026-07-14 00:17:40 | INFO     | disease_ai | Training baseline MLP …
+2026-07-14 00:18:19 | INFO     | disease_ai | Baseline MLP trained in 38.13s
+2026-07-14 00:18:19 | INFO     | disease_ai | Baseline MLP test acc: 0.8949
+2026-07-14 00:18:22 | INFO     | disease_ai | Best MLP → train: 0.8992 | test: 0.8949
+2026-07-14 00:18:22 | INFO     | disease_ai | MLP model saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\mlp_model.keras
+2026-07-14 00:18:22 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\mlp_history.joblib
+2026-07-14 00:18:22 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\mlp_results.joblib
+2026-07-14 00:18:22 | INFO     | disease_ai |   Baseline MLP test acc : 0.8949
+2026-07-14 00:18:22 | INFO     | disease_ai |   Best MLP test acc     : 0.8949
+2026-07-14 00:18:22 | INFO     | disease_ai | 
+[STEP 4/4] EVALUATION & COMPARISON
+2026-07-14 00:18:22 | INFO     | disease_ai | ============================================================
+2026-07-14 00:18:22 | INFO     | disease_ai | MODEL EVALUATION
+2026-07-14 00:18:22 | INFO     | disease_ai | ============================================================
+2026-07-14 00:18:24 | INFO     | disease_ai | RF (Before Tuning) → acc: 0.8703 | f1_macro: 0.8687 | kappa: 0.8690
+2026-07-14 00:18:27 | INFO     | disease_ai | RF (Before Tuning) [train] → acc: 0.9562 | f1_macro: 0.9555 | kappa: 0.9558
+2026-07-14 00:18:29 | INFO     | disease_ai | RF (After Tuning) → acc: 0.8703 | f1_macro: 0.8687 | kappa: 0.8690
+2026-07-14 00:18:32 | INFO     | disease_ai | RF (After Tuning) [train] → acc: 0.9562 | f1_macro: 0.9555 | kappa: 0.9558
+2026-07-14 00:18:35 | INFO     | disease_ai | MLP (Before Tuning) → acc: 0.8949 | f1_macro: 0.8944 | kappa: 0.8938
+2026-07-14 00:18:36 | INFO     | disease_ai | MLP (Before Tuning) [train] → acc: 0.8992 | f1_macro: 0.8984 | kappa: 0.8981
+2026-07-14 00:18:39 | INFO     | disease_ai | MLP (After Tuning) → acc: 0.8949 | f1_macro: 0.8944 | kappa: 0.8938
+2026-07-14 00:18:41 | INFO     | disease_ai | MLP (After Tuning) [train] → acc: 0.8992 | f1_macro: 0.8984 | kappa: 0.8981
+2026-07-14 00:18:41 | INFO     | disease_ai | Saved → D:\1Engineering\6th sem\ML\Case_Study\saved_models\comparison_results.joblib
+2026-07-14 00:18:41 | INFO     | disease_ai | Evaluation results saved.
+2026-07-14 00:18:41 | INFO     | disease_ai | 
+COMPARISON TABLE:
+2026-07-14 00:18:41 | INFO     | disease_ai |              Metric  RF Before Tuning  RF After Tuning  MLP Before Tuning  MLP After Tuning
+           Accuracy            0.8703           0.8703             0.8949            0.8949
+  Precision (Macro)            0.8692           0.8692             0.9001            0.9001
+     Recall (Macro)            0.8691           0.8691             0.8962            0.8962
+   F1 Score (Macro)            0.8687           0.8687             0.8944            0.8944
+F1 Score (Weighted)            0.8702           0.8702             0.8954            0.8954
+            ROC AUC            0.9969           0.9969             0.9996            0.9996
+           Log Loss            0.5029           0.5029             0.2063            0.2063
+        Cohen Kappa            0.8690           0.8690             0.8938            0.8938
+                MCC            0.8690           0.8690             0.8939            0.8939
+  Training Time (s)           11.9085          11.9085            38.1316           38.1316
+Prediction Time (s)            0.3722           0.4227             0.4968            0.4886
+2026-07-14 00:18:41 | INFO     | disease_ai | 
+======================================================================
+2026-07-14 00:18:41 | INFO     | disease_ai |   FINAL COMPARISON SUMMARY
+2026-07-14 00:18:41 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:18:41 | INFO     | disease_ai |              Metric  RF Before Tuning  RF After Tuning  MLP Before Tuning  MLP After Tuning
+           Accuracy            0.8703           0.8703             0.8949            0.8949
+  Precision (Macro)            0.8692           0.8692             0.9001            0.9001
+     Recall (Macro)            0.8691           0.8691             0.8962            0.8962
+   F1 Score (Macro)            0.8687           0.8687             0.8944            0.8944
+F1 Score (Weighted)            0.8702           0.8702             0.8954            0.8954
+            ROC AUC            0.9969           0.9969             0.9996            0.9996
+           Log Loss            0.5029           0.5029             0.2063            0.2063
+        Cohen Kappa            0.8690           0.8690             0.8938            0.8938
+                MCC            0.8690           0.8690             0.8939            0.8939
+  Training Time (s)           11.9085          11.9085            38.1316           38.1316
+Prediction Time (s)            0.3722           0.4227             0.4968            0.4886
+2026-07-14 00:18:41 | INFO     | disease_ai | 
+  Total pipeline time: 112.5s (1.9 min)
+2026-07-14 00:18:41 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:18:41 | INFO     | disease_ai | 
+✅ Training complete! Launch the app with:
+2026-07-14 00:18:41 | INFO     | disease_ai |    streamlit run app.py
+2026-07-14 00:18:41 | INFO     | disease_ai | ======================================================================
+2026-07-14 00:21:42 | INFO     | disease_ai | Loading inference artifacts …
+2026-07-14 00:21:46 | INFO     | disease_ai | Random Forest loaded.
+2026-07-14 00:21:52 | INFO     | disease_ai | Loading dataset from: D:\1Engineering\6th sem\ML\Case_Study\dataset\Diseases_and_Symptoms_dataset.csv
+2026-07-14 00:21:53 | INFO     | disease_ai | MLP model loaded.
+2026-07-14 00:21:53 | INFO     | disease_ai | Artifacts loaded successfully.
+2026-07-14 00:21:53 | INFO     | disease_ai | Raw shape: (96088, 231)
+2026-07-14 00:21:54 | INFO     | disease_ai | Cleaned shape: (96088, 231)
+2026-07-14 00:21:54 | INFO     | disease_ai | Feature engineering done → shape: (96088, 233)
+2026-07-14 00:53:59 | INFO     | disease_ai | Loading dataset from: D:\1Engineering\6th sem\ML\Case_Study\dataset\Diseases_and_Symptoms_dataset.csv
+2026-07-14 00:54:00 | INFO     | disease_ai | Raw shape: (96088, 231)
+2026-07-14 00:54:01 | INFO     | disease_ai | Cleaned shape: (96088, 231)
+2026-07-14 00:54:01 | INFO     | disease_ai | Feature engineering done → shape: (96088, 233)
+2026-07-14 02:06:27 | INFO     | disease_ai | Loading inference artifacts …
+2026-07-14 02:06:28 | INFO     | disease_ai | Loading dataset from: D:\1Engineering\6th sem\ML\Case_Study\dataset\Diseases_and_Symptoms_dataset.csv
+2026-07-14 02:06:30 | INFO     | disease_ai | Raw shape: (96088, 231)
+2026-07-14 02:06:33 | INFO     | disease_ai | Cleaned shape: (96088, 231)
+2026-07-14 02:06:33 | INFO     | disease_ai | Feature engineering done → shape: (96088, 233)
+2026-07-14 02:06:34 | INFO     | disease_ai | Random Forest loaded.
+2026-07-14 02:06:46 | INFO     | disease_ai | MLP model loaded.
+2026-07-14 02:06:46 | INFO     | disease_ai | Artifacts loaded successfully.
+2026-07-14 02:16:45 | INFO     | disease_ai | Loading dataset from: D:\1Engineering\6th sem\ML\Case_Study\dataset\Diseases_and_Symptoms_dataset.csv
+2026-07-14 02:16:46 | INFO     | disease_ai | Raw shape: (96088, 231)
+2026-07-14 02:16:47 | INFO     | disease_ai | Cleaned shape: (96088, 231)
+2026-07-14 02:16:47 | INFO     | disease_ai | Feature engineering done → shape: (96088, 233)
+2026-07-14 02:17:22 | INFO     | disease_ai | Loading inference artifacts …
+2026-07-14 02:17:26 | INFO     | disease_ai | Random Forest loaded.
+2026-07-14 02:17:36 | INFO     | disease_ai | MLP model loaded.
+2026-07-14 02:17:36 | INFO     | disease_ai | Artifacts loaded successfully.
+2026-07-14 02:27:22 | INFO     | disease_ai | Loading inference artifacts …
+2026-07-14 02:27:25 | INFO     | disease_ai | Random Forest loaded.
+2026-07-14 02:27:31 | INFO     | disease_ai | MLP model loaded.
+2026-07-14 02:27:31 | INFO     | disease_ai | Artifacts loaded successfully.
+2026-07-14 02:27:35 | INFO     | disease_ai | Loading dataset from: D:\1Engineering\6th sem\ML\Case_Study\dataset\Diseases_and_Symptoms_dataset.csv
+2026-07-14 02:27:36 | INFO     | disease_ai | Raw shape: (96088, 231)
+2026-07-14 02:27:37 | INFO     | disease_ai | Cleaned shape: (96088, 231)
+2026-07-14 02:27:37 | INFO     | disease_ai | Feature engineering done → shape: (96088, 233)
