@@ -283,6 +283,11 @@ def train_random_forest(
     best_model = baseline_model
     best_cv_score = baseline_test_acc
 
+    tuned_model = None
+    tuned_training_time = 0.0
+    tuned_source = None
+    tuned_cv_score = float("-inf")
+
     # ── GridSearchCV ──────────────────────────────────────────────────────────
     if run_grid:
         grid_search, grid_time = run_grid_search(X_train, y_train, cv=cv_folds)
@@ -297,6 +302,11 @@ def train_random_forest(
             "model": grid_search.best_estimator_,
             "cv_results": grid_search.cv_results_,
         }
+
+        tuned_model = grid_search.best_estimator_
+        tuned_training_time = grid_time
+        tuned_source = "grid_search"
+        tuned_cv_score = grid_search.best_score_
 
         if grid_search.best_score_ > best_cv_score:
             best_model = grid_search.best_estimator_
@@ -322,6 +332,12 @@ def train_random_forest(
             "cv_results": rand_search.cv_results_,
         }
 
+        if tuned_model is None or rand_search.best_score_ > tuned_cv_score:
+            tuned_model = rand_search.best_estimator_
+            tuned_training_time = rand_time
+            tuned_source = "random_search"
+            tuned_cv_score = rand_search.best_score_
+
         if rand_search.best_score_ > best_cv_score:
             best_model = rand_search.best_estimator_
             best_cv_score = rand_search.best_score_
@@ -339,6 +355,18 @@ def train_random_forest(
     # Feature importances
     feature_importances = best_model.feature_importances_.tolist()
 
+    best_training_time = baseline_time
+    if best_model is not baseline_model and tuned_model is not None:
+        best_training_time = tuned_training_time
+
+    if tuned_model is not None:
+        results["tuned"] = {
+            "model": tuned_model,
+            "best_cv_score": tuned_cv_score,
+            "training_time": tuned_training_time,
+            "source": tuned_source,
+        }
+
     results["best"] = {
         "model": best_model,
         "train_accuracy": best_train_acc,
@@ -347,6 +375,7 @@ def train_random_forest(
         "cv_std": cv_result["cv_std"],
         "cv_scores": cv_result["cv_scores"],
         "prediction_time": pred_t.elapsed,
+        "training_time": best_training_time,
         "feature_importances": feature_importances,
         "best_params": best_model.get_params(),
     }

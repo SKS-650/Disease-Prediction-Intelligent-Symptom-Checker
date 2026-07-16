@@ -129,11 +129,14 @@ def main() -> None:
     )
 
     rf_baseline_model  = rf_results["baseline"]["model"]
+    rf_tuned_model     = rf_results.get("tuned", {}).get("model", rf_baseline_model)
     rf_best_model      = rf_results["best"]["model"]
     rf_baseline_time   = rf_results["baseline"]["training_time"]
+    rf_tuned_time      = rf_results.get("tuned", {}).get("training_time", rf_baseline_time)
     rf_best_time       = rf_results["best"].get("training_time", rf_baseline_time)
 
     logger.info(f"  Baseline RF test acc : {rf_results['baseline']['test_accuracy']:.4f}")
+    logger.info(f"  Tuned RF model source : {rf_results.get('tuned', {}).get('source', 'none')}")
     logger.info(f"  Best RF test acc     : {rf_results['best']['test_accuracy']:.4f}")
 
     # ── STEP 3: MLP ───────────────────────────────────────────────────────────
@@ -147,8 +150,10 @@ def main() -> None:
     )
 
     mlp_baseline_model = mlp_results["baseline"].get("model", mlp_results["best"]["model"])
+    mlp_tuned_model    = mlp_results.get("tuned", {}).get("model", mlp_baseline_model)
     mlp_best_model     = mlp_results["best"]["model"]
     mlp_baseline_time  = mlp_results["baseline"]["training_time"]
+    mlp_tuned_time     = mlp_results.get("tuned", {}).get("training_time", mlp_baseline_time)
     mlp_best_time      = mlp_results["best"].get("training_time", mlp_baseline_time)
 
     logger.info(f"  Baseline MLP test acc : {mlp_results['baseline']['test_accuracy']:.4f}")
@@ -158,8 +163,10 @@ def main() -> None:
     logger.info("\n[STEP 4/4] EVALUATION & COMPARISON")
     eval_results = run_full_evaluation(
         rf_baseline=rf_baseline_model,
+        rf_tuned=rf_tuned_model,
         rf_best=rf_best_model,
         mlp_baseline=mlp_baseline_model,
+        mlp_tuned=mlp_tuned_model,
         mlp_best=mlp_best_model,
         X_train_raw=X_train,
         y_train=y_train,
@@ -169,8 +176,10 @@ def main() -> None:
         X_test_sc=X_test_sc,
         class_names=class_names,
         rf_baseline_time=rf_baseline_time,
+        rf_tuned_time=rf_tuned_time,
         rf_best_time=rf_best_time,
         mlp_baseline_time=mlp_baseline_time,
+        mlp_tuned_time=mlp_tuned_time,
         mlp_best_time=mlp_best_time,
         save=True,
     )

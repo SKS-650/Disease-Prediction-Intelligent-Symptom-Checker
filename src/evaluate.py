@@ -346,8 +346,10 @@ def build_comparison_table(
 
 def run_full_evaluation(
     rf_baseline,
+    rf_tuned,
     rf_best,
     mlp_baseline,
+    mlp_tuned,
     mlp_best,
     X_train_raw: np.ndarray,
     y_train: np.ndarray,
@@ -357,8 +359,10 @@ def run_full_evaluation(
     X_test_sc: np.ndarray,
     class_names: Optional[List[str]] = None,
     rf_baseline_time: float = 0.0,
+    rf_tuned_time: float = 0.0,
     rf_best_time: float = 0.0,
     mlp_baseline_time: float = 0.0,
+    mlp_tuned_time: float = 0.0,
     mlp_best_time: float = 0.0,
     save: bool = True,
 ) -> Dict[str, Any]:
@@ -391,9 +395,9 @@ def run_full_evaluation(
         before_tuning=True,
     )
     rf_a = evaluate_rf(
-        rf_best, X_train_raw, y_train, X_test_raw, y_test,
+        rf_tuned, X_train_raw, y_train, X_test_raw, y_test,
         class_names=class_names,
-        training_time=rf_best_time,
+        training_time=rf_tuned_time,
         before_tuning=False,
     )
     mlp_b = evaluate_mlp(
@@ -403,9 +407,9 @@ def run_full_evaluation(
         before_tuning=True,
     )
     mlp_a = evaluate_mlp(
-        mlp_best, X_train_sc, y_train, X_test_sc, y_test,
+        mlp_tuned, X_train_sc, y_train, X_test_sc, y_test,
         class_names=class_names,
-        training_time=mlp_best_time,
+        training_time=mlp_tuned_time,
         before_tuning=False,
     )
 
