@@ -548,3 +548,11 @@ Prediction Time (s)            0.3722           0.4227             0.4968       
 2026-07-15 12:34:27 | INFO     | disease_ai | Random Forest loaded.
 2026-07-15 12:34:37 | INFO     | disease_ai | MLP model loaded.
 2026-07-15 12:34:37 | INFO     | disease_ai | Artifacts loaded successfully.
+2026-12-30 02:02:57 | INFO     | disease_ai | Loading inference artifacts …
+2026-12-30 02:02:57 | INFO     | disease_ai | Random Forest artifact not present: D:\ML_Case_Study_Project\deployment_artifacts\random_forest_model.joblib
+2026-12-30 02:03:05 | INFO     | disease_ai | MLP model loaded.
+2026-12-30 02:03:05 | INFO     | disease_ai | Available inference artifacts loaded successfully.
+2026-12-30 02:04:39 | INFO     | disease_ai | Loading dataset from: D:\ML_Case_Study_Project\dataset\Diseases_and_Symptoms_dataset.csv
+2026-12-30 02:04:40 | INFO     | disease_ai | Raw shape: (96088, 231)
+2026-12-30 02:04:41 | INFO     | disease_ai | Cleaned shape: (96088, 231)
+2026-12-30 02:04:42 | INFO     | disease_ai | Feature engineering done → shape: (96088, 233)
