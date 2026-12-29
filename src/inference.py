@@ -30,7 +30,7 @@ from src.utils import (
     get_risk_level,
     logger,
     load_object,
-    missing_inference_artifacts,
+    missing_shared_inference_artifacts,
     pretty_disease_name,
 )
 
@@ -50,31 +50,39 @@ def load_artifacts() -> Dict:
     """
     logger.info("Loading inference artifacts …")
 
-    missing = missing_inference_artifacts()
+    missing = missing_shared_inference_artifacts()
     if missing:
         raise FileNotFoundError(
-            "Missing required inference artifacts in "
+            "Missing shared inference artifacts in "
             f"{RF_MODEL_PATH.parent}: {', '.join(missing)}"
         )
 
     artifacts: Dict = {}
 
     # Random Forest
-    if RF_MODEL_PATH.exists():
-        artifacts["rf_model"] = load_object(RF_MODEL_PATH)
-        logger.info("Random Forest loaded.")
+    if RF_MODEL_PATH.is_file():
+        try:
+            artifacts["rf_model"] = load_object(RF_MODEL_PATH)
+            logger.info("Random Forest loaded.")
+        except Exception as exc:
+            artifacts["rf_model"] = None
+            logger.exception("Could not load Random Forest: %s", exc)
     else:
         artifacts["rf_model"] = None
-        logger.warning(f"RF model not found: {RF_MODEL_PATH}")
+        logger.info("Random Forest artifact not present: %s", RF_MODEL_PATH)
 
     # MLP (TensorFlow)
-    if MLP_MODEL_PATH.exists():
-        import tensorflow as tf
-        artifacts["mlp_model"] = tf.keras.models.load_model(str(MLP_MODEL_PATH))
-        logger.info("MLP model loaded.")
+    if MLP_MODEL_PATH.is_file():
+        try:
+            import tensorflow as tf
+            artifacts["mlp_model"] = tf.keras.models.load_model(str(MLP_MODEL_PATH))
+            logger.info("MLP model loaded.")
+        except Exception as exc:
+            artifacts["mlp_model"] = None
+            logger.exception("Could not load MLP model: %s", exc)
     else:
         artifacts["mlp_model"] = None
-        logger.warning(f"MLP model not found: {MLP_MODEL_PATH}")
+        logger.info("MLP model artifact not present: %s", MLP_MODEL_PATH)
 
     # Label encoder
     artifacts["label_encoder"] = load_object(LABEL_ENCODER_PATH)
@@ -85,7 +93,13 @@ def load_artifacts() -> Dict:
     # Feature names
     artifacts["feature_names"] = load_object(FEATURE_NAMES_PATH)
 
-    logger.info("Artifacts loaded successfully.")
+    if artifacts["rf_model"] is None and artifacts["mlp_model"] is None:
+        raise FileNotFoundError(
+            "No trained model could be loaded from "
+            f"{RF_MODEL_PATH.parent}. Check the model files and runtime dependencies."
+        )
+
+    logger.info("Available inference artifacts loaded successfully.")
     return artifacts
 
 
@@ -279,14 +293,14 @@ def predict(
     if model_choice in ("rf", "both"):
         rf_model = artifacts.get("rf_model")
         if rf_model is None:
-            result["rf"] = {"error": "Random Forest model not trained yet."}
+            result["rf"] = {"error": "The Random Forest artifact is unavailable in this deployment."}
         else:
             result["rf"] = predict_rf(X_raw, rf_model, label_encoder, top_k=top_k)
 
     if model_choice in ("mlp", "both"):
         mlp_model = artifacts.get("mlp_model")
         if mlp_model is None:
-            result["mlp"] = {"error": "MLP model not trained yet."}
+            result["mlp"] = {"error": "The MLP model artifact is unavailable in this deployment."}
         else:
             result["mlp"] = predict_mlp(X_scaled, mlp_model, label_encoder, top_k=top_k)
 

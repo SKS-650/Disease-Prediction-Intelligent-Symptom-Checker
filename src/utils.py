@@ -288,8 +288,27 @@ def load_object(path: Path, use_joblib: bool = True) -> Any:
         return pickle.load(f)
 
 
+def missing_shared_inference_artifacts() -> List[str]:
+    """Return shared preprocessing artifacts required by either model."""
+    required_files = (LABEL_ENCODER_PATH, SCALER_PATH, FEATURE_NAMES_PATH)
+    return [path.name for path in required_files if not path.is_file()]
+
+
+def available_inference_models() -> List[str]:
+    """Return models whose model file and shared preprocessing files exist."""
+    if missing_shared_inference_artifacts():
+        return []
+
+    available = []
+    if RF_MODEL_PATH.is_file():
+        available.append("rf")
+    if MLP_MODEL_PATH.is_file():
+        available.append("mlp")
+    return available
+
+
 def missing_inference_artifacts() -> List[str]:
-    """Return required inference artifact filenames that are not available."""
+    """Return all inference artifact filenames that are not available."""
     required_files = (
         RF_MODEL_PATH,
         MLP_MODEL_PATH,
@@ -301,8 +320,8 @@ def missing_inference_artifacts() -> List[str]:
 
 
 def models_are_trained() -> bool:
-    """Return True when all model files required for inference are available."""
-    return not missing_inference_artifacts()
+    """Return True when at least one model can run with available artifacts."""
+    return bool(available_inference_models())
 
 
 # ─────────────────────────────────────────────────────────────────────────────
