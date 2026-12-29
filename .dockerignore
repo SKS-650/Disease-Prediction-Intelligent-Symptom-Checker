@@ -1,0 +1,18 @@
+.git
+.env
+.env.*
+.venv
+venv
+env
+__pycache__
+*.py[cod]
+*.log
+saved_models
+reports
+notebooks
+case study report final.pdf
+check_env.py
+check_imports.py
+show_binary_confusion_comparison.py
+show_rf_feature_importance.py
+train_models.py

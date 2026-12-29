@@ -1,44 +1,33 @@
-"""Quick environment check — run once to verify all packages are installed."""
-packages = [
-    ("numpy",           "numpy"),
-    ("pandas",          "pandas"),
-    ("scipy",           "scipy"),
-    ("scikit-learn",    "sklearn"),
-    ("tensorflow",      "tensorflow"),
-    ("keras",           "keras"),
-    ("matplotlib",      "matplotlib"),
-    ("seaborn",         "seaborn"),
-    ("plotly",          "plotly"),
-    ("altair",          "altair"),
-    ("streamlit",       "streamlit"),
-    ("joblib",          "joblib"),
-    ("tqdm",            "tqdm"),
-    ("openpyxl",        "openpyxl"),
-    ("xlsxwriter",      "xlsxwriter"),
-    ("imbalanced-learn","imblearn"),
-    ("requests",        "requests"),
-    ("python-dotenv",   "dotenv"),
-]
+"""Check the installed runtime dependencies used by this project."""
 
-ok = []
-fail = []
-for name, mod in packages:
+from importlib import import_module
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+PACKAGES = (
+    ("numpy", "numpy"),
+    ("pandas", "pandas"),
+    ("scikit-learn", "sklearn"),
+    ("scipy", "scipy"),
+    ("tensorflow", "tensorflow"),
+    ("matplotlib", "matplotlib"),
+    ("seaborn", "seaborn"),
+    ("plotly", "plotly"),
+    ("streamlit", "streamlit"),
+    ("joblib", "joblib"),
+)
+
+failed = False
+print("Environment check")
+for package, module_name in PACKAGES:
     try:
-        m = __import__(mod)
-        ver = getattr(m, "__version__", "?")
-        ok.append(f"  ✅ {name:<22} {ver}")
-    except ImportError as e:
-        fail.append(f"  ❌ {name:<22} MISSING — {e}")
+        module = import_module(module_name)
+        version = getattr(module, "__version__", "unknown")
+        print(f"[OK]   {package:<14} {version}")
+    except Exception as exc:
+        failed = True
+        print(f"[FAIL] {package:<14} {type(exc).__name__}: {exc}")
 
-print("\n" + "="*50)
-print("  ENVIRONMENT CHECK")
-print("="*50)
-for line in ok:
-    print(line)
-if fail:
-    print("\nFAILED:")
-    for line in fail:
-        print(line)
-else:
-    print("\n✅ All packages installed successfully!")
-print("="*50)
+raise SystemExit(1 if failed else 0)

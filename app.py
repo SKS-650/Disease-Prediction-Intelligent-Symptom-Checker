@@ -18,12 +18,11 @@ import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
 import streamlit as st
-from streamlit_option_menu import option_menu
 
 from src.utils import (
     COMPARISON_PATH, MLP_HISTORY_PATH, MLP_RESULTS_PATH,
     PROJECT_INFO, RF_RESULTS_PATH, SAVED_MODELS_DIR,
-    SYMPTOM_CATEGORIES, models_are_trained, load_object,
+    SYMPTOM_CATEGORIES, missing_inference_artifacts, models_are_trained, load_object,
     pretty_disease_name, HIGH_RISK_DISEASES, MEDIUM_RISK_DISEASES,
 )
 from src.disease_info import DISCLAIMER, get_disease_info, DISEASE_INFO
@@ -304,13 +303,14 @@ def load_dataset() -> pd.DataFrame:
 
 @st.cache_resource(show_spinner=False)
 def load_models():
-    if not models_are_trained():
-        return None
+    missing = missing_inference_artifacts()
+    if missing:
+        return {"_load_error": "Missing inference artifacts: " + ", ".join(missing)}
     try:
         from src.inference import load_artifacts
         return load_artifacts()
-    except Exception:
-        return None
+    except Exception as exc:
+        return {"_load_error": f"Could not load inference artifacts ({type(exc).__name__}): {exc}"}
 
 @st.cache_data(show_spinner=False)
 def load_comparison() -> dict:
@@ -362,7 +362,7 @@ def render_topnav() -> str:
 
     trained = models_are_trained()
     status_dot = "🟢" if trained else "🔴"
-    status_txt = "Ready" if trained else "Not Trained"
+    status_txt = "Ready" if trained else "Artifacts Missing"
 
     # Build nav HTML
     links_html = ""
@@ -461,8 +461,10 @@ def page_home():
     if models_are_trained():
         st.markdown('<div class="success-box">✅ <strong>Models are trained and ready!</strong> Navigate to <strong>🤒 Symptom Checker</strong> to get started.</div>', unsafe_allow_html=True)
     else:
-        st.markdown("""<div class="warn-box">⚠️ <strong>Models not trained yet.</strong>
-        Run <code>python train_models.py --fast</code> in your terminal, then refresh.</div>""", unsafe_allow_html=True)
+        missing = ", ".join(missing_inference_artifacts())
+        st.markdown(f"""<div class="warn-box">⚠️ <strong>Model artifacts are unavailable.</strong>
+        Missing: <code>{missing}</code>. Mount the existing artifacts and set
+        <code>DISEASE_MODEL_DIR</code> to their directory.</div>""", unsafe_allow_html=True)
 
     # Pipeline
     st.markdown('<div class="section-hdr">🔄 ML Pipeline</div>', unsafe_allow_html=True)
@@ -484,8 +486,11 @@ def page_symptom_checker():
     st.markdown('<div class="info-box">💡 Select your symptoms below, choose an AI model, then click <strong>Predict Disease</strong>.</div>', unsafe_allow_html=True)
 
     artifacts = load_models()
-    if artifacts is None:
-        st.markdown('<div class="warn-box">⚠️ <strong>Models not trained.</strong> Run <code>python train_models.py --fast</code> first.</div>', unsafe_allow_html=True)
+    if artifacts is None or "_load_error" in artifacts:
+        if artifacts is None:
+            st.error("Model artifacts are unavailable. Check DISEASE_MODEL_DIR and the required files.")
+        else:
+            st.error(artifacts["_load_error"])
         return
 
     # Model selection
@@ -1140,9 +1145,9 @@ def page_settings():
         if models_are_trained():
             st.success("✅ All models trained and ready")
         else:
-            st.warning("⚠️ Models not trained")
-            st.code("python train_models.py --fast", language="bash")
-            st.code("python train_models.py", language="bash")
+            st.warning("⚠️ Required inference artifacts are missing")
+            st.write(", ".join(missing_inference_artifacts()))
+            st.code("DISEASE_MODEL_DIR=/path/to/saved_models", language="bash")
         st.markdown('</div>', unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)

@@ -1,29 +1,34 @@
-"""Verify all project src modules import without error."""
+"""Verify that the project's Python modules import in the current environment."""
+
+import importlib
+from pathlib import Path
 import sys
-sys.path.insert(0, r"d:\1Engineering\6th sem\ML\Case_Study")
 
-modules = [
-    ("src.utils",         "PROJECT_INFO, RANDOM_STATE"),
-    ("src.preprocessing", "run_preprocessing"),
-    ("src.train_rf",      "train_random_forest"),
-    ("src.train_mlp",     "train_mlp"),
-    ("src.evaluate",      "compute_metrics"),
-    ("src.inference",     "predict"),
-    ("src.visualization", "plot_disease_distribution"),
-    ("src.disease_info",  "get_disease_info"),
-]
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
-all_ok = True
-for mod, symbols in modules:
+PROJECT_ROOT = Path(__file__).resolve().parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+MODULES = (
+    "src.utils",
+    "src.preprocessing",
+    "src.train_rf",
+    "src.train_mlp",
+    "src.evaluate",
+    "src.inference",
+    "src.visualization",
+    "src.disease_info",
+)
+
+failed = False
+for module_name in MODULES:
     try:
-        __import__(mod)
-        print(f"  ✅ {mod}")
-    except Exception as e:
-        print(f"  ❌ {mod}  —  {e}")
-        all_ok = False
+        importlib.import_module(module_name)
+        print(f"[OK]   {module_name}")
+    except Exception as exc:
+        failed = True
+        print(f"[FAIL] {module_name}: {type(exc).__name__}: {exc}")
 
-print()
-if all_ok:
-    print("✅ All project modules import successfully!")
-else:
-    print("❌ Some modules failed — see above.")
+raise SystemExit(1 if failed else 0)

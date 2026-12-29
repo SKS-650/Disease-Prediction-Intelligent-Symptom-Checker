@@ -35,7 +35,16 @@ RANDOM_STATE: int = 42
 PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent
 
 DATASET_PATH: Path = PROJECT_ROOT / "dataset" / "Diseases_and_Symptoms_dataset.csv"
-SAVED_MODELS_DIR: Path = PROJECT_ROOT / "saved_models"
+_configured_model_dir = os.getenv("DISEASE_MODEL_DIR")
+if _configured_model_dir:
+    _model_dir = Path(_configured_model_dir).expanduser()
+    SAVED_MODELS_DIR: Path = (
+        _model_dir.resolve()
+        if _model_dir.is_absolute()
+        else (PROJECT_ROOT / _model_dir).resolve()
+    )
+else:
+    SAVED_MODELS_DIR = PROJECT_ROOT / "saved_models"
 REPORTS_DIR: Path = PROJECT_ROOT / "reports"
 ASSETS_DIR: Path = PROJECT_ROOT / "assets"
 
@@ -279,9 +288,21 @@ def load_object(path: Path, use_joblib: bool = True) -> Any:
         return pickle.load(f)
 
 
+def missing_inference_artifacts() -> List[str]:
+    """Return required inference artifact filenames that are not available."""
+    required_files = (
+        RF_MODEL_PATH,
+        MLP_MODEL_PATH,
+        LABEL_ENCODER_PATH,
+        SCALER_PATH,
+        FEATURE_NAMES_PATH,
+    )
+    return [path.name for path in required_files if not path.is_file()]
+
+
 def models_are_trained() -> bool:
-    """Return True if both trained model files exist on disk."""
-    return RF_MODEL_PATH.exists() and MLP_MODEL_PATH.exists()
+    """Return True when all model files required for inference are available."""
+    return not missing_inference_artifacts()
 
 
 # ─────────────────────────────────────────────────────────────────────────────

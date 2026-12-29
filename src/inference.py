@@ -30,6 +30,7 @@ from src.utils import (
     get_risk_level,
     logger,
     load_object,
+    missing_inference_artifacts,
     pretty_disease_name,
 )
 
@@ -48,6 +49,13 @@ def load_artifacts() -> Dict:
         rf_model, mlp_model, label_encoder, scaler, feature_names
     """
     logger.info("Loading inference artifacts …")
+
+    missing = missing_inference_artifacts()
+    if missing:
+        raise FileNotFoundError(
+            "Missing required inference artifacts in "
+            f"{RF_MODEL_PATH.parent}: {', '.join(missing)}"
+        )
 
     artifacts: Dict = {}
 
