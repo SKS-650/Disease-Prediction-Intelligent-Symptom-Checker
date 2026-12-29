@@ -22,7 +22,9 @@ import streamlit as st
 from src.utils import (
     COMPARISON_PATH, MLP_HISTORY_PATH, MLP_RESULTS_PATH,
     PROJECT_INFO, RF_RESULTS_PATH, SAVED_MODELS_DIR,
-    SYMPTOM_CATEGORIES, missing_inference_artifacts, models_are_trained, load_object,
+    SYMPTOM_CATEGORIES, available_inference_models,
+    missing_inference_artifacts, missing_shared_inference_artifacts,
+    load_object,
     pretty_disease_name, HIGH_RISK_DISEASES, MEDIUM_RISK_DISEASES,
 )
 from src.disease_info import DISCLAIMER, get_disease_info, DISEASE_INFO
@@ -303,9 +305,6 @@ def load_dataset() -> pd.DataFrame:
 
 @st.cache_resource(show_spinner=False)
 def load_models():
-    missing = missing_inference_artifacts()
-    if missing:
-        return {"_load_error": "Missing inference artifacts: " + ", ".join(missing)}
     try:
         from src.inference import load_artifacts
         return load_artifacts()
@@ -360,9 +359,13 @@ def render_topnav() -> str:
     if "page" not in st.session_state:
         st.session_state.page = "Home"
 
-    trained = models_are_trained()
-    status_dot = "🟢" if trained else "🔴"
-    status_txt = "Ready" if trained else "Artifacts Missing"
+    available = set(available_inference_models())
+    all_models_ready = available == {"rf", "mlp"}
+    status_dot = "🟢" if all_models_ready else ("🟡" if available else "🔴")
+    status_txt = "Ready" if all_models_ready else (
+        ", ".join(name.upper() for name in sorted(available)) + " Ready"
+        if available else "Artifacts Missing"
+    )
 
     # Build nav HTML
     links_html = ""
@@ -389,7 +392,7 @@ def render_topnav() -> str:
     cols = st.columns(len(PAGES))
     for col, (icon, name) in zip(cols, PAGES):
         with col:
-            if st.button(f"{icon} {name}", key=f"nav_{name}", use_container_width=True,
+            if st.button(f"{icon} {name}", key=f"nav_{name}", width="stretch",
                         type="primary" if st.session_state.page == name else "secondary"):
                 st.session_state.page = name
                 st.rerun()
@@ -458,10 +461,17 @@ def page_home():
 
     # Status
     st.markdown('<div class="section-hdr">🔧 System Status</div>', unsafe_allow_html=True)
-    if models_are_trained():
-        st.markdown('<div class="success-box">✅ <strong>Models are trained and ready!</strong> Navigate to <strong>🤒 Symptom Checker</strong> to get started.</div>', unsafe_allow_html=True)
-    else:
+    available = set(available_inference_models())
+    if available == {"rf", "mlp"}:
+        st.markdown('<div class="success-box">✅ <strong>Both trained models are ready.</strong> Navigate to <strong>🤒 Symptom Checker</strong> to get started.</div>', unsafe_allow_html=True)
+    elif available:
+        ready = ", ".join(name.upper() for name in sorted(available))
         missing = ", ".join(missing_inference_artifacts())
+        st.markdown(f'''<div class="info-box">ℹ️ <strong>{ready} model is ready.</strong>
+        The full model set is not packaged: <code>{missing}</code>. To enable every trained model,
+        run the Docker image on a host with persistent model storage and set <code>DISEASE_MODEL_DIR</code>.</div>''', unsafe_allow_html=True)
+    else:
+        missing = ", ".join(missing_shared_inference_artifacts() or missing_inference_artifacts())
         st.markdown(f"""<div class="warn-box">⚠️ <strong>Model artifacts are unavailable.</strong>
         Missing: <code>{missing}</code>. Mount the existing artifacts and set
         <code>DISEASE_MODEL_DIR</code> to their directory.</div>""", unsafe_allow_html=True)
@@ -493,12 +503,26 @@ def page_symptom_checker():
             st.error(artifacts["_load_error"])
         return
 
+    available = {
+        name for name in ("rf", "mlp")
+        if artifacts.get("rf_model" if name == "rf" else "mlp_model") is not None
+    }
+    if not available:
+        st.error("No trained model is available with the installed preprocessing artifacts.")
+        return
+
     # Model selection
     st.markdown('<div class="section-hdr" style="font-size:1.05rem;margin-top:8px;">🤖 Select AI Model</div>', unsafe_allow_html=True)
-    model_choice = st.radio("",
-        ["🌳 Random Forest", "🧠 MLP (Neural Network)", "🔀 Compare Both"],
+    model_map = {}
+    if "rf" in available:
+        model_map["🌳 Random Forest"] = "rf"
+    if "mlp" in available:
+        model_map["🧠 MLP (Neural Network)"] = "mlp"
+    if available == {"rf", "mlp"}:
+        model_map["🔀 Compare Both"] = "both"
+    model_choice = st.radio("Choose an AI model",
+        list(model_map),
         horizontal=True, label_visibility="collapsed")
-    model_map = {"🌳 Random Forest":"rf","🧠 MLP (Neural Network)":"mlp","🔀 Compare Both":"both"}
     selected_model = model_map[model_choice]
 
     # Session state
@@ -528,7 +552,7 @@ def page_symptom_checker():
                 st.markdown(f"<div style='padding-top:8px;font-weight:700;color:#4C1D95;font-size:.85rem;'>{cat}</div>",
                            unsafe_allow_html=True)
             with c2:
-                sel = st.multiselect("", syms,
+                sel = st.multiselect(f"Symptoms in {cat}", syms,
                     default=[s for s in st.session_state.sel_symptoms if s in syms],
                     key=f"cat_{cat}", label_visibility="collapsed")
             for s in sel:
@@ -545,9 +569,9 @@ def page_symptom_checker():
 
     st.markdown("<br>", unsafe_allow_html=True)
     col_p, col_c = st.columns([2,1])
-    with col_p: predict_btn = st.button("🎯 Predict Disease", use_container_width=True)
+    with col_p: predict_btn = st.button("🎯 Predict Disease", width="stretch")
     with col_c:
-        if st.button("🗑️ Clear All", use_container_width=True):
+        if st.button("🗑️ Clear All", width="stretch"):
             st.session_state.sel_symptoms = []
             st.rerun()
 
@@ -596,7 +620,7 @@ def _render_prediction(result: dict, model_choice: str):
         </div>""", unsafe_allow_html=True)
 
         fig = plot_probability_bar(pred["top_k_diseases"])
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
         t1,t2,t3,t4,t5 = st.tabs(["📋 Overview","💊 Treatment","🥗 Diet & Lifestyle","🚨 Emergency","👨‍⚕️ Specialist"])
         with t1:
@@ -677,30 +701,30 @@ def page_analytics():
 
     with tab1:
         n = st.slider("Top N diseases:", 10, 100, 30, key="dist_n")
-        st.plotly_chart(plot_disease_distribution(df, n), use_container_width=True)
-        st.plotly_chart(plot_class_distribution_pie(df, 20), use_container_width=True)
+        st.plotly_chart(plot_disease_distribution(df, n), width="stretch")
+        st.plotly_chart(plot_class_distribution_pie(df, 20), width="stretch")
 
     with tab2:
         n2 = st.slider("Top N symptoms:", 10, 50, 30, key="sym_n")
-        st.plotly_chart(plot_symptom_frequency(df, n2), use_container_width=True)
+        st.plotly_chart(plot_symptom_frequency(df, n2), width="stretch")
         if "symptom_count" in df.columns:
-            st.plotly_chart(plot_symptom_count_distribution(df), use_container_width=True)
+            st.plotly_chart(plot_symptom_count_distribution(df), width="stretch")
 
     with tab3:
         n3 = st.slider("Features in heatmap:", 10, 40, 25, key="corr_n")
         with st.spinner("Computing correlations..."):
-            st.plotly_chart(plot_correlation_heatmap(df, n3), use_container_width=True)
+            st.plotly_chart(plot_correlation_heatmap(df, n3), width="stretch")
 
     with tab4:
         from src.visualization import plot_symptoms_per_disease
         n4 = st.slider("Top N diseases (box):", 5, 30, 20, key="box_n")
-        st.plotly_chart(plot_symptoms_per_disease(df, n4), use_container_width=True)
+        st.plotly_chart(plot_symptoms_per_disease(df, n4), width="stretch")
 
     with tab5:
         q = st.text_input("🔍 Filter by disease:", key="raw_q")
         disp = df[df["diseases"].str.contains(q, case=False, na=False)] if q else df
         st.caption(f"Showing {min(len(disp),1000):,} of {len(disp):,} rows")
-        st.dataframe(disp.head(1000), use_container_width=True, height=400)
+        st.dataframe(disp.head(1000), width="stretch", height=400)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -712,6 +736,8 @@ def page_ai_models():
 
     with tab_rf:
         st.markdown("### 🌳 Random Forest Classifier")
+        if "rf" not in available_inference_models():
+            st.warning("The trained Random Forest metrics are shown below, but its 2.5 GB model file is not bundled with this deployment. Mount the full model directory on a host with enough memory to enable RF predictions.")
         c1, c2 = st.columns(2)
         with c1:
             st.markdown("""
@@ -753,7 +779,7 @@ def page_ai_models():
                         st.json(params)
                 st.markdown('</div>', unsafe_allow_html=True)
             else:
-                st.markdown('<div class="info-box">ℹ️ Train models first: <code>python train_models.py</code></div>', unsafe_allow_html=True)
+                st.markdown('<div class="info-box">ℹ️ Random Forest training metrics are not included in this deployment.</div>', unsafe_allow_html=True)
 
         # Feature importance if available
         comp = load_comparison()
@@ -767,10 +793,14 @@ def page_ai_models():
                     for k,v in rf_after["classification_report"].items()
                     if isinstance(v,dict) and k not in ("accuracy","macro avg","weighted avg")]
             if rows:
-                st.dataframe(pd.DataFrame(rows), use_container_width=True, height=350)
+                st.dataframe(pd.DataFrame(rows), width="stretch", height=350)
 
     with tab_mlp:
         st.markdown("### 🧠 Multi-Layer Perceptron (MLP)")
+        if "mlp" in available_inference_models():
+            st.success("The trained MLP model is available for symptom predictions.")
+        else:
+            st.warning("The trained MLP model file is not present in this deployment.")
         c1, c2 = st.columns(2)
         with c1:
             st.markdown("""
@@ -813,9 +843,9 @@ Dense(100, Softmax)  ← Output</pre>
                 st.markdown('</div>', unsafe_allow_html=True)
                 history = load_mlp_history()
                 if history:
-                    st.plotly_chart(plot_training_history(history), use_container_width=True)
+                    st.plotly_chart(plot_training_history(history), width="stretch")
             else:
-                st.markdown('<div class="info-box">ℹ️ Train models first: <code>python train_models.py</code></div>', unsafe_allow_html=True)
+                st.markdown('<div class="info-box">ℹ️ MLP training metrics are not included in this deployment.</div>', unsafe_allow_html=True)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -825,7 +855,7 @@ def page_performance():
     st.markdown('<div class="section-hdr">📈 Model Performance & Comparison</div>', unsafe_allow_html=True)
     comp = load_comparison()
     if not comp:
-        st.markdown('<div class="warn-box">⚠️ No evaluation results. Run <code>python train_models.py</code> first.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="warn-box">⚠️ Evaluation result files are unavailable. Add the saved results to <code>deployment_artifacts/</code> or mount the model directory.</div>', unsafe_allow_html=True)
         return
 
     # Rebuild comparison dataframe
@@ -864,22 +894,22 @@ def page_performance():
         styled = comparison_df.style.background_gradient(
             subset=model_cols, cmap="Greens", axis=None).format(
             {c: "{:.4f}" for c in model_cols}, na_rep="N/A")
-        st.dataframe(styled, use_container_width=True, height=440)
+        st.dataframe(styled, width="stretch", height=440)
     except Exception:
-        st.dataframe(comparison_df, use_container_width=True, height=440)
+        st.dataframe(comparison_df, width="stretch", height=440)
 
     # Charts
     tab1,tab2,tab3,tab4,tab5 = st.tabs(
         ["📊 Bar Chart","🎯 Radar","📊 ROC AUC","⏱️ Timing","🔥 Confusion Matrix"])
 
     with tab1:
-        st.plotly_chart(plot_metrics_comparison_bar(comparison_df), use_container_width=True)
+        st.plotly_chart(plot_metrics_comparison_bar(comparison_df), width="stretch")
     with tab2:
-        st.plotly_chart(plot_radar_chart(comparison_df), use_container_width=True)
+        st.plotly_chart(plot_radar_chart(comparison_df), width="stretch")
     with tab3:
-        st.plotly_chart(plot_roc_auc_comparison(comparison_df), use_container_width=True)
+        st.plotly_chart(plot_roc_auc_comparison(comparison_df), width="stretch")
     with tab4:
-        st.plotly_chart(plot_model_timing(comparison_df), use_container_width=True)
+        st.plotly_chart(plot_model_timing(comparison_df), width="stretch")
     with tab5:
         model_sel = st.selectbox("Select model:", ["RF After Tuning","MLP After Tuning"])
         key = "rf_after" if "RF" in model_sel else "mlp_after"
@@ -888,7 +918,7 @@ def page_performance():
                      if isinstance(v,dict) and k not in ("accuracy","macro avg","weighted avg")]
         if cm_data:
             st.plotly_chart(plot_confusion_matrix(cm_data, cls_names, f"Confusion Matrix — {model_sel}"),
-                           use_container_width=True)
+                           width="stretch")
         else:
             st.info("Confusion matrix not available yet.")
 
@@ -941,7 +971,7 @@ def page_disease_library():
                     badge, bg = "⚠️", "#FFFBEB"
                 else:
                     badge, bg = "✅", "#F5F3FF"
-                if st.button(f"{badge} {disease.title()[:22]}", key=f"dl_{disease}", use_container_width=True):
+                if st.button(f"{badge} {disease.title()[:22]}", key=f"dl_{disease}", width="stretch"):
                     st.session_state["disease_detail"] = disease
 
     # Detail panel
@@ -1142,11 +1172,15 @@ def page_settings():
     with c2:
         st.markdown('<div class="card">', unsafe_allow_html=True)
         st.markdown("**🔧 Model Status**")
-        if models_are_trained():
-            st.success("✅ All models trained and ready")
+        available = set(available_inference_models())
+        if available == {"rf", "mlp"}:
+            st.success("✅ Both trained models are ready")
+        elif available:
+            st.info("✅ Available model: " + ", ".join(name.upper() for name in sorted(available)))
+            st.caption("Mount the full artifact directory to enable the other model.")
         else:
             st.warning("⚠️ Required inference artifacts are missing")
-            st.write(", ".join(missing_inference_artifacts()))
+            st.write(", ".join(missing_shared_inference_artifacts() or missing_inference_artifacts()))
             st.code("DISEASE_MODEL_DIR=/path/to/saved_models", language="bash")
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -1162,7 +1196,7 @@ def page_settings():
         size = f"{path.stat().st_size/1024:.0f} KB" if exists else "—"
         rows.append({"File": name, "Status": "✅ Ready" if exists else "❌ Missing",
                      "Filename": path.name, "Size": size})
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
