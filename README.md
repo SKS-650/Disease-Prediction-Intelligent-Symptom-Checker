@@ -437,7 +437,9 @@ The app opens at **http://localhost:8501** with the full 8-page interface.
 
 ## 🐳 Docker Deployment
 
-The included Dockerfile builds a Python 3.11 container and listens on `PORT` (port 80 by default for Vercel). It copies the MLP and evaluation artifacts from `deployment_artifacts/` into `/models`; a mounted `saved_models/` volume can provide the full model set.
+The included Dockerfile builds a Python 3.11 container and listens on `PORT` (port 80 by default for Vercel). It copies the Streamlit theme config and the MLP/evaluation artifacts from `deployment_artifacts/` into `/models`; a mounted `saved_models/` volume can provide the full model set.
+
+Use the **Dark mode** switch beside the page navigation to change between Bright and Dark themes. The selected theme applies to Streamlit controls, tables, charts, and content panels.
 
 Vercel is explicitly configured to use its Container framework in `vercel.json`; this prevents framework detection from treating the Streamlit script as a Python function entrypoint.
 

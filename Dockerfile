@@ -12,6 +12,7 @@ COPY requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py ./app.py
+COPY .streamlit/ ./.streamlit/
 COPY src ./src
 COPY dataset ./dataset
 COPY assets ./assets

@@ -47,7 +47,7 @@ st.set_page_config(
 )
 
 # ─────────────────────────────────────────────────────────────────────────────
-# CSS  —  Ultra-Premium Light Purple Theme
+# CSS  —  Accessible Bright and Dark Purple Themes
 # ─────────────────────────────────────────────────────────────────────────────
 def inject_css():
     st.markdown("""
@@ -290,6 +290,179 @@ html,body,[class*="css"]{font-family:'Inter',sans-serif!important;}
 hr{border-color:#EDE9FE!important;}
 </style>""", unsafe_allow_html=True)
 
+    dark_mode = bool(st.session_state.get("dark_mode", False))
+    if dark_mode:
+        palette = {
+            "PAGE_BG": "linear-gradient(135deg,#0D0B14 0%,#13101D 45%,#181426 100%)",
+            "SURFACE": "#1B1926",
+            "SURFACE_ALT": "#252132",
+            "TEXT": "#F5F1FF",
+            "MUTED": "#C2B9D2",
+            "ACCENT": "#C4B5FD",
+            "ACCENT_2": "#A78BFA",
+            "BORDER": "#40364F",
+            "INPUT_BG": "#211E2C",
+            "INFO_BG": "#20263A",
+            "INFO_TEXT": "#D8E2FF",
+            "WARN_BG": "#332817",
+            "WARN_TEXT": "#FFE3B0",
+            "SUCCESS_BG": "#1D2C25",
+            "SUCCESS_TEXT": "#C8F5D9",
+            "DANGER_BG": "#321F28",
+            "DANGER_TEXT": "#FFD1D9",
+        }
+    else:
+        palette = {
+            "PAGE_BG": "linear-gradient(135deg,#FAF5FF 0%,#F3E8FF 30%,#EDE9FE 60%,#F5F3FF 100%)",
+            "SURFACE": "#FFFFFF",
+            "SURFACE_ALT": "#F8F5FF",
+            "TEXT": "#241735",
+            "MUTED": "#5B536B",
+            "ACCENT": "#4C1D95",
+            "ACCENT_2": "#7C3AED",
+            "BORDER": "#DED5EF",
+            "INPUT_BG": "#FFFFFF",
+            "INFO_BG": "#EFF6FF",
+            "INFO_TEXT": "#1E1B4B",
+            "WARN_BG": "#FFFBEB",
+            "WARN_TEXT": "#78350F",
+            "SUCCESS_BG": "#F1F8F2",
+            "SUCCESS_TEXT": "#14532D",
+            "DANGER_BG": "#FEF2F2",
+            "DANGER_TEXT": "#7F1D1D",
+        }
+
+    theme_css = """
+<style>
+:root {
+  --page-bg: @@PAGE_BG@@;
+  --surface: @@SURFACE@@;
+  --surface-alt: @@SURFACE_ALT@@;
+  --text-primary: @@TEXT@@;
+  --text-muted: @@MUTED@@;
+  --accent: @@ACCENT@@;
+  --accent-2: @@ACCENT_2@@;
+  --border: @@BORDER@@;
+  --input-bg: @@INPUT_BG@@;
+  --info-bg: @@INFO_BG@@;
+  --info-text: @@INFO_TEXT@@;
+  --warn-bg: @@WARN_BG@@;
+  --warn-text: @@WARN_TEXT@@;
+  --success-bg: @@SUCCESS_BG@@;
+  --success-text: @@SUCCESS_TEXT@@;
+  --danger-bg: @@DANGER_BG@@;
+  --danger-text: @@DANGER_TEXT@@;
+}
+.stApp,[data-testid="stAppViewContainer"] {
+  background:var(--page-bg)!important;color:var(--text-primary)!important;
+}
+[data-testid="stHeader"] {background:transparent!important;}
+[data-testid="stMarkdownContainer"] {color:var(--text-primary)!important;}
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3,
+[data-testid="stMarkdownContainer"] h4,
+[data-testid="stMarkdownContainer"] h5,
+[data-testid="stMarkdownContainer"] h6,
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {color:var(--text-primary)!important;}
+[data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"],
+[data-testid="stMetricLabel"] {color:var(--text-muted)!important;}
+[data-testid="stMetricValue"] {color:var(--accent)!important;}
+.section-hdr {
+  background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+.metric-card,.card,.pred-card {
+  background:var(--surface)!important;border-color:var(--border)!important;
+  color:var(--text-primary)!important;
+}
+.pred-disease {color:var(--accent)!important;}
+.sym-tag {background:var(--surface-alt)!important;color:var(--accent)!important;border-color:var(--border)!important;}
+.metric-label,.feat-desc {color:var(--text-muted)!important;}
+.metric-value {background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;-webkit-background-clip:text!important;}
+.feat-title,.pipe-label {color:var(--accent)!important;}
+.info-box {background:var(--info-bg)!important;color:var(--info-text)!important;border-color:var(--accent-2)!important;}
+.warn-box {background:var(--warn-bg)!important;color:var(--warn-text)!important;}
+.success-box {background:var(--success-bg)!important;color:var(--success-text)!important;}
+.danger-box {background:var(--danger-bg)!important;color:var(--danger-text)!important;}
+.disclaimer-box {background:var(--surface-alt)!important;color:var(--text-primary)!important;border-color:var(--border)!important;}
+.stTabs [data-baseweb="tab-list"] {background:var(--surface-alt)!important;}
+.stTabs [data-baseweb="tab"],.stTabs [data-baseweb="tab"] p {color:var(--text-primary)!important;}
+.stTabs [aria-selected="true"] {background:var(--surface)!important;color:var(--accent)!important;}
+.stRadio label {background:var(--surface-alt)!important;color:var(--text-primary)!important;border-color:var(--border)!important;}
+.stRadio label:hover {background:var(--surface)!important;border-color:var(--accent-2)!important;}
+.stTextInput input,.stTextArea textarea,[data-baseweb="input"] input,
+[data-baseweb="textarea"] textarea,[data-baseweb="select"] > div {
+  background:var(--input-bg)!important;color:var(--text-primary)!important;
+  border-color:var(--border)!important;
+}
+[data-baseweb="popover"],[data-baseweb="menu"],[role="listbox"] {
+  background:var(--surface)!important;color:var(--text-primary)!important;
+}
+[data-testid="stExpander"] {background:var(--surface)!important;border-color:var(--border)!important;}
+[data-testid="stAlert"] {background:var(--surface-alt)!important;color:var(--text-primary)!important;border-color:var(--border)!important;}
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {color:var(--text-primary)!important;}
+[data-testid="stCode"] pre,[data-testid="stJson"] {background:var(--surface-alt)!important;color:var(--text-primary)!important;}
+.stDataFrame {background:var(--surface)!important;border-color:var(--border)!important;}
+hr {border-color:var(--border)!important;}
+</style>
+"""
+    for name, value in palette.items():
+        theme_css = theme_css.replace(f"@@{name}@@", value)
+
+    if dark_mode:
+        theme_css = theme_css.replace(
+            "</style>",
+            """
+[data-testid="stMarkdownContainer"] [style*="color:#374151"],
+[data-testid="stMarkdownContainer"] [style*="color: #374151"],
+[data-testid="stMarkdownContainer"] [style*="color:#2D1B69"],
+[data-testid="stMarkdownContainer"] [style*="color: #2D1B69"] {color:var(--text-primary)!important;}
+[data-testid="stMarkdownContainer"] [style*="color:#4C1D95"],
+[data-testid="stMarkdownContainer"] [style*="color: #4C1D95"] {color:var(--accent)!important;}
+[data-testid="stMarkdownContainer"] [style*="color:#6B7280"],
+[data-testid="stMarkdownContainer"] [style*="color: #6B7280"] {color:var(--text-muted)!important;}
+[data-testid="stMarkdownContainer"] [style*="background:#FAF5FF"],
+[data-testid="stMarkdownContainer"] [style*="background:#F5F3FF"],
+[data-testid="stMarkdownContainer"] [style*="background:#fff"] {background:var(--surface-alt)!important;}
+[data-testid="stMarkdownContainer"] pre {background:var(--surface-alt)!important;color:var(--text-primary)!important;border-color:var(--border)!important;}
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {color:var(--text-primary)!important;}
+</style>
+""",
+        )
+
+    st.markdown(theme_css, unsafe_allow_html=True)
+
+
+def render_plotly_chart(figure, **kwargs):
+    """Apply the app's active color palette to a Plotly figure."""
+    dark_mode = bool(st.session_state.get("dark_mode", False))
+    surface = "#1B1926" if dark_mode else "#FFFFFF"
+    text_color = "#F5F1FF" if dark_mode else "#241735"
+    figure.update_layout(
+        template="plotly_dark" if dark_mode else "plotly_white",
+        paper_bgcolor=surface,
+        plot_bgcolor=surface,
+        font_color=text_color,
+    )
+    kwargs.setdefault("width", "stretch")
+    return st.plotly_chart(figure, theme=None, **kwargs)
+
+
+def render_dataframe(data, **kwargs):
+    """Render a table using the selected Bright or Dark palette."""
+    if st.session_state.get("dark_mode", False) and isinstance(data, pd.DataFrame):
+        data = data.style.set_properties(
+            **{
+                "background-color": "#1B1926",
+                "color": "#F5F1FF",
+                "border-color": "#40364F",
+            }
+        )
+    return st.dataframe(data, **kwargs)
+
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -358,6 +531,8 @@ def render_topnav() -> str:
     """Render a sticky top navigation bar. Returns selected page name."""
     if "page" not in st.session_state:
         st.session_state.page = "Home"
+    if "dark_mode" not in st.session_state:
+        st.session_state.dark_mode = False
 
     available = set(available_inference_models())
     all_models_ready = available == {"rf", "mlp"}
@@ -388,14 +563,16 @@ def render_topnav() -> str:
         <div class="topnav-status">{status_dot} Models: {status_txt}</div>
     </div>""", unsafe_allow_html=True)
 
-    # Streamlit buttons for actual navigation (hidden visually, functional)
-    cols = st.columns(len(PAGES))
+    # Streamlit controls provide functional navigation and the persistent theme switch.
+    cols = st.columns([1] * len(PAGES) + [1.15])
     for col, (icon, name) in zip(cols, PAGES):
         with col:
             if st.button(f"{icon} {name}", key=f"nav_{name}", width="stretch",
                         type="primary" if st.session_state.page == name else "secondary"):
                 st.session_state.page = name
                 st.rerun()
+    with cols[-1]:
+        st.toggle("🌙 Dark mode", key="dark_mode", help="Turn on Dark mode. Switch it off for Bright mode.")
 
     return st.session_state.page
 
@@ -620,7 +797,7 @@ def _render_prediction(result: dict, model_choice: str):
         </div>""", unsafe_allow_html=True)
 
         fig = plot_probability_bar(pred["top_k_diseases"])
-        st.plotly_chart(fig, width="stretch")
+        render_plotly_chart(fig, width="stretch")
 
         t1,t2,t3,t4,t5 = st.tabs(["📋 Overview","💊 Treatment","🥗 Diet & Lifestyle","🚨 Emergency","👨‍⚕️ Specialist"])
         with t1:
@@ -701,30 +878,30 @@ def page_analytics():
 
     with tab1:
         n = st.slider("Top N diseases:", 10, 100, 30, key="dist_n")
-        st.plotly_chart(plot_disease_distribution(df, n), width="stretch")
-        st.plotly_chart(plot_class_distribution_pie(df, 20), width="stretch")
+        render_plotly_chart(plot_disease_distribution(df, n), width="stretch")
+        render_plotly_chart(plot_class_distribution_pie(df, 20), width="stretch")
 
     with tab2:
         n2 = st.slider("Top N symptoms:", 10, 50, 30, key="sym_n")
-        st.plotly_chart(plot_symptom_frequency(df, n2), width="stretch")
+        render_plotly_chart(plot_symptom_frequency(df, n2), width="stretch")
         if "symptom_count" in df.columns:
-            st.plotly_chart(plot_symptom_count_distribution(df), width="stretch")
+            render_plotly_chart(plot_symptom_count_distribution(df), width="stretch")
 
     with tab3:
         n3 = st.slider("Features in heatmap:", 10, 40, 25, key="corr_n")
         with st.spinner("Computing correlations..."):
-            st.plotly_chart(plot_correlation_heatmap(df, n3), width="stretch")
+            render_plotly_chart(plot_correlation_heatmap(df, n3), width="stretch")
 
     with tab4:
         from src.visualization import plot_symptoms_per_disease
         n4 = st.slider("Top N diseases (box):", 5, 30, 20, key="box_n")
-        st.plotly_chart(plot_symptoms_per_disease(df, n4), width="stretch")
+        render_plotly_chart(plot_symptoms_per_disease(df, n4), width="stretch")
 
     with tab5:
         q = st.text_input("🔍 Filter by disease:", key="raw_q")
         disp = df[df["diseases"].str.contains(q, case=False, na=False)] if q else df
         st.caption(f"Showing {min(len(disp),1000):,} of {len(disp):,} rows")
-        st.dataframe(disp.head(1000), width="stretch", height=400)
+        render_dataframe(disp.head(1000), width="stretch", height=400)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -793,7 +970,7 @@ def page_ai_models():
                     for k,v in rf_after["classification_report"].items()
                     if isinstance(v,dict) and k not in ("accuracy","macro avg","weighted avg")]
             if rows:
-                st.dataframe(pd.DataFrame(rows), width="stretch", height=350)
+                render_dataframe(pd.DataFrame(rows), width="stretch", height=350)
 
     with tab_mlp:
         st.markdown("### 🧠 Multi-Layer Perceptron (MLP)")
@@ -843,7 +1020,7 @@ Dense(100, Softmax)  ← Output</pre>
                 st.markdown('</div>', unsafe_allow_html=True)
                 history = load_mlp_history()
                 if history:
-                    st.plotly_chart(plot_training_history(history), width="stretch")
+                    render_plotly_chart(plot_training_history(history), width="stretch")
             else:
                 st.markdown('<div class="info-box">ℹ️ MLP training metrics are not included in this deployment.</div>', unsafe_allow_html=True)
 
@@ -894,22 +1071,22 @@ def page_performance():
         styled = comparison_df.style.background_gradient(
             subset=model_cols, cmap="Greens", axis=None).format(
             {c: "{:.4f}" for c in model_cols}, na_rep="N/A")
-        st.dataframe(styled, width="stretch", height=440)
+        render_dataframe(styled, width="stretch", height=440)
     except Exception:
-        st.dataframe(comparison_df, width="stretch", height=440)
+        render_dataframe(comparison_df, width="stretch", height=440)
 
     # Charts
     tab1,tab2,tab3,tab4,tab5 = st.tabs(
         ["📊 Bar Chart","🎯 Radar","📊 ROC AUC","⏱️ Timing","🔥 Confusion Matrix"])
 
     with tab1:
-        st.plotly_chart(plot_metrics_comparison_bar(comparison_df), width="stretch")
+        render_plotly_chart(plot_metrics_comparison_bar(comparison_df), width="stretch")
     with tab2:
-        st.plotly_chart(plot_radar_chart(comparison_df), width="stretch")
+        render_plotly_chart(plot_radar_chart(comparison_df), width="stretch")
     with tab3:
-        st.plotly_chart(plot_roc_auc_comparison(comparison_df), width="stretch")
+        render_plotly_chart(plot_roc_auc_comparison(comparison_df), width="stretch")
     with tab4:
-        st.plotly_chart(plot_model_timing(comparison_df), width="stretch")
+        render_plotly_chart(plot_model_timing(comparison_df), width="stretch")
     with tab5:
         model_sel = st.selectbox("Select model:", ["RF After Tuning","MLP After Tuning"])
         key = "rf_after" if "RF" in model_sel else "mlp_after"
@@ -917,7 +1094,7 @@ def page_performance():
         cls_names = [k.title() for k,v in comp.get(key,{}).get("test",{}).get("classification_report",{}).items()
                      if isinstance(v,dict) and k not in ("accuracy","macro avg","weighted avg")]
         if cm_data:
-            st.plotly_chart(plot_confusion_matrix(cm_data, cls_names, f"Confusion Matrix — {model_sel}"),
+            render_plotly_chart(plot_confusion_matrix(cm_data, cls_names, f"Confusion Matrix — {model_sel}"),
                            width="stretch")
         else:
             st.info("Confusion matrix not available yet.")
@@ -1164,6 +1341,7 @@ def page_settings():
     with c1:
         st.markdown('<div class="card">', unsafe_allow_html=True)
         st.markdown("**🎨 Display Settings**")
+        st.caption("Use the Dark mode switch in the navigation row to change the app colors.")
         st.toggle("Show confidence bars", value=True, key="show_conf")
         st.toggle("Show symptom count", value=True, key="show_sym_cnt")
         st.toggle("Auto-expand disease details", value=False, key="auto_exp")
@@ -1196,7 +1374,7 @@ def page_settings():
         size = f"{path.stat().st_size/1024:.0f} KB" if exists else "—"
         rows.append({"File": name, "Status": "✅ Ready" if exists else "❌ Missing",
                      "Filename": path.name, "Size": size})
-    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+    render_dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
