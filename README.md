@@ -437,11 +437,15 @@ The app opens at **http://localhost:8501** with the full 8-page interface.
 
 ## 🐳 Docker Deployment
 
-The included Dockerfile builds a production-ready container using `python:3.11-slim`. It runs as a non-root user (`appuser`) and reads model artifacts from a mounted volume at `/models`.
+The included Dockerfile builds a Python 3.11 container and listens on `PORT` (port 80 by default for Vercel). It copies the MLP and evaluation artifacts from `deployment_artifacts/` into `/models`; a mounted `saved_models/` volume can provide the full model set.
 
-### ⚙️ Why volume mounting?
+Vercel is explicitly configured to use its Container framework in `vercel.json`; this prevents framework detection from treating the Streamlit script as a Python function entrypoint.
 
-The trained `random_forest_model.joblib` is ~2.5 GB — too large for a source bundle. The container is kept artifact-free; models are mounted at runtime.
+### ⚙️ Model artifact layout
+
+`deployment_artifacts/` contains the original trained MLP, shared preprocessing files, and saved evaluation results. These files are small enough to ship with the image, so Vercel can run MLP predictions and show the Performance page. The original `random_forest_model.joblib` is about 2.5 GB and remains in the ignored local `saved_models/` directory.
+
+The app loads whichever trained model files are present. With the checked-in deployment artifacts, MLP inference is available. Mount the complete `saved_models/` directory at `/models` on a host with enough memory to enable Random Forest and model comparison.
 
 ### 🔨 Build & Run
 
@@ -451,12 +455,26 @@ docker build -t medai-streamlit .
 
 # Run with model artifacts mounted
 $modelDir = (Resolve-Path .\saved_models).Path
-docker run --rm -p 8501:8501 `
+docker run --rm -p 8501:80 `
   --mount "type=bind,source=$modelDir,target=/models,readonly" `
   medai-streamlit
 ```
 
 Open **http://localhost:8501**.
+
+### ☁️ Vercel Container deployment
+
+Commit and push `vercel.json` and `Dockerfile`, then redeploy. The Container framework setting is required because Vercel otherwise detects `app.py` as a Python function candidate. The container listens on port 80 unless Vercel supplies a different `PORT` value.
+
+The image now includes the MLP and evaluation artifacts, so the symptom checker and Performance page have data after redeployment. The Random Forest weights are omitted from the image: they are about 2.5 GB, and Vercel Functions provide at most 2 GB on Hobby or 4 GB on Pro/Enterprise. See [Vercel function limits](https://vercel.com/docs/functions/limitations). For both models, use the Docker deployment above on a host with persistent mounted storage and enough RAM; Vercel does not provide a persistent container volume.
+
+After retraining locally, refresh the small deployable artifacts before committing:
+
+```powershell
+python sync_deployment_artifacts.py
+```
+
+This script copies only the MLP, preprocessing, and report files. It never copies or modifies the Random Forest weights.
 
 ### 📦 Required Artifacts in Volume
 
@@ -471,7 +489,7 @@ Open **http://localhost:8501**.
 
 ### ☁️ Cloud Deployment
 
-Mount the `saved_models` directory at `/models`, or set the `DISEASE_MODEL_DIR` environment variable to the mounted path. Without the model volume the UI starts but reports missing artifacts and disables predictions.
+Mount the complete `saved_models` directory at `/models`, or set the `DISEASE_MODEL_DIR` environment variable to its mounted path. The default Vercel image has MLP inference and evaluation reporting; a full mounted directory enables Random Forest and comparison on a suitable container host.
 
 ---
 
