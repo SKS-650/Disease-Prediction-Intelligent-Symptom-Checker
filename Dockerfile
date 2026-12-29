@@ -16,11 +16,9 @@ COPY src ./src
 COPY dataset ./dataset
 COPY assets ./assets
 
-RUN mkdir -p /models /app/reports \
-    && useradd --create-home --uid 10001 appuser \
-    && chown appuser:appuser /models /app/reports
+RUN mkdir -p /models /app/reports
 
-USER appuser
-EXPOSE 8501
+# Vercel's Container runtime routes to port 80 unless PORT is configured.
+EXPOSE 80
 
-CMD ["sh", "-c", "streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-8501} --server.headless=true"]
+CMD ["sh", "-c", "streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-80} --server.headless=true"]
