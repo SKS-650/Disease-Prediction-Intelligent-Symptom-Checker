@@ -12,16 +12,17 @@
 4. [Installation & Setup](#-installation--setup)
 5. [Training the Models](#-training-the-models)
 6. [Launching the App](#-launching-the-app)
-7. [Preprocessing Pipeline](#-preprocessing-pipeline)
-8. [Model 1 — Random Forest](#-model-1--random-forest)
-9. [Model 2 — MLP Neural Network](#-model-2--mlp-neural-network)
-10. [Hyperparameter Tuning](#-hyperparameter-tuning)
-11. [Evaluation Metrics](#-evaluation-metrics)
-12. [Streamlit App Pages](#-streamlit-app-pages)
-13. [Tech Stack](#-tech-stack)
-14. [Results Summary](#-results-summary)
-15. [Known Limitations](#-known-limitations)
-16. [Disclaimer](#%EF%B8%8F-disclaimer)
+7. [Deployment](#deployment)
+8. [Preprocessing Pipeline](#-preprocessing-pipeline)
+9. [Model 1 — Random Forest](#-model-1--random-forest)
+10. [Model 2 — MLP Neural Network](#-model-2--mlp-neural-network)
+11. [Hyperparameter Tuning](#-hyperparameter-tuning)
+12. [Evaluation Metrics](#-evaluation-metrics)
+13. [Streamlit App Pages](#-streamlit-app-pages)
+14. [Tech Stack](#-tech-stack)
+15. [Results Summary](#-results-summary)
+16. [Known Limitations](#-known-limitations)
+17. [Disclaimer](#%EF%B8%8F-disclaimer)
 
 ---
 
@@ -126,7 +127,7 @@ Case_Study/
 
 ### Step 1 — Clone / Navigate to project
 ```bash
-cd "d:\1Engineering\6th sem\ML\Case_Study"
+cd path/to/ML_Case_Study_Project
 ```
 
 ### Step 2 — Create virtual environment
@@ -147,20 +148,13 @@ pip install -r requirements.txt
 | numpy | 1.26.4 | Numerical computing |
 | pandas | 2.2.3 | Data manipulation |
 | scipy | 1.11.4 | Scientific computing |
-| scikit-learn | 1.9.0 | Random Forest, metrics, preprocessing |
+| scikit-learn | 1.4.2 | Random Forest, metrics, preprocessing |
 | tensorflow | 2.15.0 | MLP deep learning |
-| keras | 2.15.0 | High-level DL API |
 | matplotlib | 3.11.0 | Static charts |
 | seaborn | 0.13.2 | Statistical visualization |
-| plotly | 5.17.0 | Interactive charts |
-| altair | 5.1.2 | Declarative charts |
+| plotly | 6.1.1 | Interactive charts |
 | streamlit | 1.59.2 | Web application framework |
-| streamlit-option-menu | 0.4.0 | Sidebar navigation |
 | joblib | 1.5.3 | Model persistence |
-| tqdm | 4.68.4 | Progress bars |
-| openpyxl | 3.1.5 | Excel export |
-| imbalanced-learn | 0.14.2 | Class imbalance tools |
-| requests | 2.34.2 | HTTP requests |
 
 ### Verify installation
 ```bash
@@ -212,6 +206,26 @@ python train_models.py --no-mlp-tune   # Skip MLP hyperparameter search
 ✅ Training complete! Launch the app with:
    streamlit run app.py
 ```
+
+---
+
+## Deployment
+
+This repository contains a Streamlit application. Vercel's Python runtime expects an ASGI or WSGI handler such as a FastAPI `app`; `app.py` is a Streamlit script, so Vercel reports `PYTHON_ENTRYPOINT_NOT_FOUND`. Adding a dummy handler would not run the Streamlit interface.
+
+Run the existing app on a host that supports a long-running Streamlit container. The included Docker image uses Python 3.11 to match TensorFlow 2.15. The host must support Streamlit WebSocket connections and have enough disk and memory for the trained model.
+
+The model artifacts are intentionally excluded from Git by `.gitignore`. In this checkout, `random_forest_model.joblib` is about 2.5 GB, so keep it out of the application source bundle. Mount the existing `saved_models` directory at `/models`; the container reads that path by default. The directory must contain `random_forest_model.joblib`, `mlp_model.keras`, `label_encoder.joblib`, `scaler.joblib`, and `feature_names.joblib`.
+
+Build and run locally with Docker Desktop:
+
+```powershell
+docker build -t medai-streamlit .
+$modelDir = (Resolve-Path .\saved_models).Path
+docker run --rm -p 8501:8501 --mount "type=bind,source=$modelDir,target=/models,readonly" medai-streamlit
+```
+
+Open `http://localhost:8501`. For a cloud container host, mount the artifacts at `/models` or set `DISEASE_MODEL_DIR` to the mounted directory. Do not retrain on the deployment host. Without the model volume, the UI reports which artifacts are missing and prediction is unavailable.
 
 ---
 
@@ -440,10 +454,10 @@ Also generated:
 | Layer | Technology |
 |---|---|
 | Language | Python 3.11 |
-| ML Framework | scikit-learn 1.9.0 |
+| ML Framework | scikit-learn 1.4.2 |
 | DL Framework | TensorFlow 2.15.0 + Keras 2.15.0 |
 | Web App | Streamlit 1.59.2 |
-| Visualization | Plotly 5.17.0, Matplotlib 3.11, Seaborn 0.13.2 |
+| Visualization | Plotly 6.1.1, Matplotlib 3.11, Seaborn 0.13.2 |
 | Data | Pandas 2.2.3, NumPy 1.26.4 |
 | Model Persistence | joblib 1.5.3 |
 | Environment | Python venv (.venv) |
