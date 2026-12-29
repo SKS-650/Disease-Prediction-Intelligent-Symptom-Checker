@@ -405,6 +405,7 @@ hr{border-color:#EDE9FE!important;}
 [data-testid="stAlert"] {background:var(--surface-alt)!important;color:var(--text-primary)!important;border-color:var(--border)!important;}
 [data-testid="stAlert"] [data-testid="stMarkdownContainer"] {color:var(--text-primary)!important;}
 [data-testid="stCode"] pre,[data-testid="stJson"] {background:var(--surface-alt)!important;color:var(--text-primary)!important;}
+.stButton > button,.stButton > button * {color:#FFFFFF!important;}
 .stDataFrame {background:var(--surface)!important;border-color:var(--border)!important;}
 hr {border-color:var(--border)!important;}
 </style>
@@ -535,10 +536,10 @@ def render_topnav() -> str:
         st.session_state.dark_mode = False
 
     available = set(available_inference_models())
-    all_models_ready = available == {"rf", "mlp"}
-    status_dot = "🟢" if all_models_ready else ("🟡" if available else "🔴")
-    status_txt = "Ready" if all_models_ready else (
-        ", ".join(name.upper() for name in sorted(available)) + " Ready"
+    all_artifacts_present = available == {"rf", "mlp"}
+    status_dot = "🟢" if all_artifacts_present else ("🟡" if available else "🔴")
+    status_txt = "Artifacts Present" if all_artifacts_present else (
+        ", ".join(name.upper() for name in sorted(available)) + " Files Present"
         if available else "Artifacts Missing"
     )
 
@@ -640,11 +641,11 @@ def page_home():
     st.markdown('<div class="section-hdr">🔧 System Status</div>', unsafe_allow_html=True)
     available = set(available_inference_models())
     if available == {"rf", "mlp"}:
-        st.markdown('<div class="success-box">✅ <strong>Both trained models are ready.</strong> Navigate to <strong>🤒 Symptom Checker</strong> to get started.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="success-box">✅ <strong>Both trained model files are present.</strong> The Symptom Checker validates model loading before prediction.</div>', unsafe_allow_html=True)
     elif available:
-        ready = ", ".join(name.upper() for name in sorted(available))
+        present = ", ".join(name.upper() for name in sorted(available))
         missing = ", ".join(missing_inference_artifacts())
-        st.markdown(f'''<div class="info-box">ℹ️ <strong>{ready} model is ready.</strong>
+        st.markdown(f'''<div class="info-box">ℹ️ <strong>{present} model files are present.</strong>
         The full model set is not packaged: <code>{missing}</code>. To enable every trained model,
         run the Docker image on a host with persistent model storage and set <code>DISEASE_MODEL_DIR</code>.</div>''', unsafe_allow_html=True)
     else:
@@ -975,7 +976,7 @@ def page_ai_models():
     with tab_mlp:
         st.markdown("### 🧠 Multi-Layer Perceptron (MLP)")
         if "mlp" in available_inference_models():
-            st.success("The trained MLP model is available for symptom predictions.")
+            st.info("The trained MLP file is present. The Symptom Checker validates model loading before prediction.")
         else:
             st.warning("The trained MLP model file is not present in this deployment.")
         c1, c2 = st.columns(2)
@@ -1352,9 +1353,9 @@ def page_settings():
         st.markdown("**🔧 Model Status**")
         available = set(available_inference_models())
         if available == {"rf", "mlp"}:
-            st.success("✅ Both trained models are ready")
+            st.info("✅ Both trained model files are present")
         elif available:
-            st.info("✅ Available model: " + ", ".join(name.upper() for name in sorted(available)))
+            st.info("✅ Model files present: " + ", ".join(name.upper() for name in sorted(available)))
             st.caption("Mount the full artifact directory to enable the other model.")
         else:
             st.warning("⚠️ Required inference artifacts are missing")

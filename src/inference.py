@@ -58,6 +58,7 @@ def load_artifacts() -> Dict:
         )
 
     artifacts: Dict = {}
+    model_load_errors: List[str] = []
 
     # Random Forest
     if RF_MODEL_PATH.is_file():
@@ -66,6 +67,7 @@ def load_artifacts() -> Dict:
             logger.info("Random Forest loaded.")
         except Exception as exc:
             artifacts["rf_model"] = None
+            model_load_errors.append(f"Random Forest: {type(exc).__name__}: {exc}")
             logger.exception("Could not load Random Forest: %s", exc)
     else:
         artifacts["rf_model"] = None
@@ -79,6 +81,7 @@ def load_artifacts() -> Dict:
             logger.info("MLP model loaded.")
         except Exception as exc:
             artifacts["mlp_model"] = None
+            model_load_errors.append(f"MLP: {type(exc).__name__}: {exc}")
             logger.exception("Could not load MLP model: %s", exc)
     else:
         artifacts["mlp_model"] = None
@@ -94,9 +97,10 @@ def load_artifacts() -> Dict:
     artifacts["feature_names"] = load_object(FEATURE_NAMES_PATH)
 
     if artifacts["rf_model"] is None and artifacts["mlp_model"] is None:
+        details = "; ".join(model_load_errors) or "No trained model files were found."
         raise FileNotFoundError(
             "No trained model could be loaded from "
-            f"{RF_MODEL_PATH.parent}. Check the model files and runtime dependencies."
+            f"{RF_MODEL_PATH.parent}. {details}"
         )
 
     logger.info("Available inference artifacts loaded successfully.")
