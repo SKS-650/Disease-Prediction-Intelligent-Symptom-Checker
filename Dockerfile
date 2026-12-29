@@ -15,6 +15,9 @@ COPY app.py ./app.py
 COPY src ./src
 COPY dataset ./dataset
 COPY assets ./assets
+# Ship the small, existing MLP and evaluation artifacts with the app. The 2.5 GB
+# Random Forest stays outside the image and can be mounted on a suitable host.
+COPY deployment_artifacts/ /models/
 
 RUN mkdir -p /models /app/reports
 
